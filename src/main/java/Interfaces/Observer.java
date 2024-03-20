@@ -1,5 +1,5 @@
 package Interfaces;
 
 public interface Observer {
-    public void update(Observer observable);
+    public void update(Observable observable);
 }

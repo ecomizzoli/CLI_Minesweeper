@@ -1,24 +1,25 @@
-package Model;
+package Model.Custom_DS;
 
 public class Cell {
-    private int x;
-    private CharedInt y;
+    private CharedInt x;
+    private int y;
+
     private int value;
     private boolean visible;
 
-    
-    public int getX() {
+    public CharedInt getX() {
         return x;
     }
-    public void setX(int x) {
+    public void setX(CharedInt x) {
         this.x = x;
     }
-    public CharedInt getY() {
+    public int getY() {
         return y;
     }
-    public void setY(CharedInt y) {
+    public void setY(int y) {
         this.y = y;
     }
+
     public int getValue() {
         return value;
     }
