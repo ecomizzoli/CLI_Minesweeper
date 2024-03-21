@@ -1,5 +1,7 @@
 package Model;
 
+import Model.Custom_DS.GameAction;
+
 public interface ModelInterface {
     
     public void initializeMap(int hLength, int vLength, int nBombs);

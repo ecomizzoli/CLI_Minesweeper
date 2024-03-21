@@ -3,27 +3,39 @@ package Model;
 import java.util.Random;
 
 import Model.Custom_DS.Cell;
+import Model.Custom_DS.GameMap;
+import Model.Custom_DS.GameMode;
 
 public abstract class MapBuilder {
 
-    public Cell[][] getVanillaMap(int hLength, int vLength, int nBombs, int clickX, int clickY) {
+    public static GameMap placeBombs(GameMap map, GameMode mode, int clickX, int clickY) {
+        
+        Cell[][] cells = map.getCells();
+        int hLength = cells.length;
+        int vLength = cells[0].length;
 
-        Cell[][] cells = new Cell[hLength][vLength];
+        int nBombs = map.getnBombs();
+        Random rdm = new Random();
 
-        int genX;
-        int genY;
         while (nBombs > 0) {
-            Random rnd = new Random();
+            int newX = rdm.nextInt(hLength);
+            int newY = rdm.nextInt(vLength);
 
-            genX = rnd.nextInt(hLength);
-            genY = rnd.nextInt(vLength);
+            // Check if bombs is inside safe radius of first click
+            if (mode != GameMode.RANDOM) {
+                if (newX >= clickX - 1 && newX <= clickX + 1 &&
+                    newY >= clickY - 1 && newY <= clickY + 1)
+                    continue;
+            }
 
-            // If generated inside the starting box, redo
-            if (genX > clickX - 1 && genX < clickX + 1 &&
-                genY > clickY - 1 && genY < clickY + 1)
+            Cell cell = cells[newX][newY];
+            if (cell.getValue() == -1) // If bombs already present
                 continue;
 
-            cells[genX][genY];
+            cell.setValue(-1);
+            nBombs--;
         }
+
+        return map;
     }
 }
