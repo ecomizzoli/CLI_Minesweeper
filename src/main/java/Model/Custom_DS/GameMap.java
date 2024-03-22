@@ -7,6 +7,11 @@ public class GameMap {
     // TODO Handle too many bombs
     public GameMap(int hLength, int vLength, int nBombs) {
         this.cells = new Cell[hLength][vLength];
+        for (int i = 0; i < this.cells.length; i++) {
+            for (int j = 0; j < this.cells[0].length; j++) {
+                this.cells[i][j] = new Cell(i, j);
+            }
+        }
         this.nBombs = nBombs;
     }
 

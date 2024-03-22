@@ -1,19 +1,42 @@
 package Model.Custom_DS;
 
+/**
+ * This class encapsulates a non-negative integer and provides an Excel-like representation 
+ */
 public class CharedInt implements CharedIntInterface {
 
+    private final static int ALPHABET_LENGTH = 26;
+
     private int value;
-    private Character character;
+    private String string;
 
     public CharedInt(int value) {
-        char letter = 'A';
-        int index = letter;
+        if (value < 0)
+            throw new ArrayIndexOutOfBoundsException("Value of column cannot be negative!");
 
-        index += value;
-        letter = (char) index;
+        this.value = value;
 
-        this.value = index;
-        this.character = Character.valueOf(letter);
+        this.string = this.buildString(value);
+    }
+
+    /**
+     * Provides an Excel-like letter numbering, given num bigger than zero.
+     * @param num To transform into letter. Starts from 0 
+     * @return String
+     */
+    private String buildString(int num) {
+
+        num += 1;
+        StringBuffer buf = new StringBuffer();
+
+        while (num > 0) {
+            int remainder = (num - 1) % ALPHABET_LENGTH; // Adjust for 0-based indexing
+            char ch = (char) (remainder + 'A');
+            buf.insert(0, ch); // Prepend to maintain correct order
+            num = (num - 1) / ALPHABET_LENGTH; // Update number
+        }
+
+        return buf.toString();
     }
 
     @Override
@@ -21,7 +44,7 @@ public class CharedInt implements CharedIntInterface {
         return this.value;
     }
     @Override
-    public char getChar() {
-        return this.character;
+    public String getString() {
+        return this.string;
     }
 }

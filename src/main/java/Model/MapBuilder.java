@@ -53,17 +53,8 @@ public abstract class MapBuilder {
                     continue;
 
                 // Read clockwise
-                List<Cell> neighbouringCells = List.of(
-                    map.getSingleCell(i, j+1),
-                    map.getSingleCell(i+1, j+1),
-                    map.getSingleCell(i+1, j),
-                    map.getSingleCell(i+1, j-1),
-                    map.getSingleCell(i, j-1),
-                    map.getSingleCell(i-1, j-1),
-                    map.getSingleCell(i-1, j),
-                    map.getSingleCell(i-1, j+1)
-                );
-
+                List<Cell> neighbouringCells = getNeighbours(map, i, j);
+                // Set values depending on the bombs
                 int totalBombs = (int) neighbouringCells.stream()
                     .filter(x -> x == null)
                     .filter(x -> x.getValue() == -1)
@@ -74,6 +65,19 @@ public abstract class MapBuilder {
         }
 
         return map;
+    }
+
+    private static List<Cell> getNeighbours(GameMap map, int x, int y) {
+        return List.of(
+            map.getSingleCell(x, y+1),
+            map.getSingleCell(x+1, y+1),
+            map.getSingleCell(x+1, y),
+            map.getSingleCell(x+1, y-1),
+            map.getSingleCell(x, y-1),
+            map.getSingleCell(x-1, y-1),
+            map.getSingleCell(x-1, y),
+            map.getSingleCell(x-1, y+1)
+        );
     }
 
     public static boolean hasExploded(GameMap map, int x, int y) {
@@ -87,7 +91,6 @@ public abstract class MapBuilder {
      * @param map
      * @param clickX
      * @param clickY
-     * @return
      */
     public static void flood(GameMap map, int clickX, int clickY) {
         Cell cell = map.getSingleCell(clickX, clickY);
@@ -111,7 +114,5 @@ public abstract class MapBuilder {
         flood(map, clickX, clickY - 1);
         flood(map, clickX + 1, clickY);
         flood(map, clickX, clickY + 1);
-
-
     }
 }
