@@ -39,7 +39,8 @@ public class Model implements Observable, ModelInterface {
      */
     @Override
     public void firstTouch(int clickX, int clickY) {
-        this.gameMap = MapBuilder.placeBombs(gameMap, this.gameMode, clickX, clickY);
+        this.gameMap = MapBuilder.placeBombs(this.gameMap, this.gameMode, clickX, clickY);
+        informObservers();
     }
 
     /**
@@ -47,8 +48,13 @@ public class Model implements Observable, ModelInterface {
      */
     @Override
     public void subsequentTouch(int clickX, int clickY, GameAction action) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'subsequentTouch'");
+        
+        if (MapBuilder.hasExploded(gameMap, clickX, clickY)) {
+            this.gameStatus = GameStatus.DIED;
+        } else {
+            MapBuilder.flood(gameMap, clickX, clickY);
+        }
+        informObservers();
     }
 
     // OBSERVER Stuff

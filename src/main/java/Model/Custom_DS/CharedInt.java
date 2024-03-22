@@ -2,16 +2,26 @@ package Model.Custom_DS;
 
 public class CharedInt implements CharedIntInterface {
 
+    private int value;
+    private Character character;
+
+    public CharedInt(int value) {
+        char letter = 'A';
+        int index = letter;
+
+        index += value;
+        letter = (char) index;
+
+        this.value = index;
+        this.character = Character.valueOf(letter);
+    }
+
     @Override
     public int getInteger() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getInteger'");
+        return this.value;
     }
-
     @Override
     public char getChar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChar'");
+        return this.character;
     }
-
 }

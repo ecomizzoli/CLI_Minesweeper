@@ -1,5 +1,6 @@
 package Model;
 
+import java.util.List;
 import java.util.Random;
 
 import Model.Custom_DS.Cell;
@@ -37,5 +38,80 @@ public abstract class MapBuilder {
         }
 
         return map;
+    }
+
+    public static GameMap fillValues(GameMap map) {
+        // TODO Suboptimal
+        Cell[][] cells = map.getCells();
+
+        for (int i = 0; i < cells.length; i++) {
+            for (int j = 0; j < cells[0].length; j++) {
+
+                // If bombs, nothing to do
+                Cell curCell = cells[i][j];
+                if (curCell.getValue() == -1)
+                    continue;
+
+                // Read clockwise
+                List<Cell> neighbouringCells = List.of(
+                    map.getSingleCell(i, j+1),
+                    map.getSingleCell(i+1, j+1),
+                    map.getSingleCell(i+1, j),
+                    map.getSingleCell(i+1, j-1),
+                    map.getSingleCell(i, j-1),
+                    map.getSingleCell(i-1, j-1),
+                    map.getSingleCell(i-1, j),
+                    map.getSingleCell(i-1, j+1)
+                );
+
+                int totalBombs = (int) neighbouringCells.stream()
+                    .filter(x -> x == null)
+                    .filter(x -> x.getValue() == -1)
+                    .count();
+
+                curCell.setValue(totalBombs);
+            }
+        }
+
+        return map;
+    }
+
+    public static boolean hasExploded(GameMap map, int x, int y) {
+        Cell clickedCell = map.getSingleCell(x, y);
+
+        return clickedCell.getValue() == -1;
+    }
+
+    /**
+     * Click is normal. No set/unset actions
+     * @param map
+     * @param clickX
+     * @param clickY
+     * @return
+     */
+    public static void flood(GameMap map, int clickX, int clickY) {
+        Cell cell = map.getSingleCell(clickX, clickY);
+
+        // BASE 1: fell out of the map
+        if (cell == null)
+            return;
+
+        // BASE 2: already visited
+        if (cell.isVisible())
+            return;
+            
+        cell.setVisible(true);
+        
+        // BASE 3: bombs around. Flooding stops
+        if (cell.getValue() != 0)
+            return;
+
+        // INDUCTION: expand to neighbours
+        flood(map, clickX - 1, clickY);
+        flood(map, clickX, clickY - 1);
+        flood(map, clickX + 1, clickY);
+        flood(map, clickX, clickY + 1);
+
+
     }
 }

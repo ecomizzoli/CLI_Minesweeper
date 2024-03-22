@@ -10,7 +10,6 @@ public class GameMap {
         this.nBombs = nBombs;
     }
 
-
     public Cell[][] getCells() {
         return cells;
     }
@@ -19,5 +18,17 @@ public class GameMap {
     }
     public int getnBombs() {
         return nBombs;
+    }
+    /**
+     * Returns value of cell given
+     * @param x coordinate
+     * @param y coordinate
+     * @return Cell
+     */
+    public Cell getSingleCell(int x, int y) {
+        if (x < 0 || x >= cells.length) return null;
+        if (y < 0 || y >= cells[0].length) return null;
+
+        return cells[x][y];
     }
 }
