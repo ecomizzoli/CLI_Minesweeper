@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Random;
 
 import Model.Custom_DS.Cell;
+import Model.Custom_DS.CellStatus;
 import Model.Custom_DS.GameMap;
 import Model.Custom_DS.GameMode;
 
@@ -56,11 +57,7 @@ public abstract class MapBuilder {
 
                 // Read clockwise
                 List<Cell> neighbouringCells = getNeighbours(map, i, j);
-                // Set values depending on the bombs
-                int totalBombs = (int) neighbouringCells.stream()
-                    .filter(x -> x != null)
-                    .filter(x -> x.getValue() == -1)
-                    .count();
+                int totalBombs = countBombs(neighbouringCells);
 
                 curCell.setValue(totalBombs);
             }
@@ -69,7 +66,16 @@ public abstract class MapBuilder {
         return map;
     }
 
+    private static int countBombs(List<Cell> listOfCells) {
+        return (int) listOfCells.stream()
+            .filter(x -> x != null)
+            .filter(x -> x.getValue() == -1)
+            .count();
+    }
+
     private static List<Cell> getNeighbours(GameMap map, int x, int y) {
+
+        // Read clockwise
         return List.of(
             map.getSingleCell(x, y+1),
             map.getSingleCell(x+1, y+1),
@@ -102,10 +108,10 @@ public abstract class MapBuilder {
             return;
 
         // BASE 2: already visited
-        if (cell.isVisible())
+        if (cell.getStatus() == CellStatus.VISIBLE)
             return;
             
-        cell.setVisible(true);
+        cell.setStatus(CellStatus.VISIBLE);
         
         // BASE 3: bombs around. Flooding stops
         if (cell.getValue() != 0)
@@ -116,5 +122,24 @@ public abstract class MapBuilder {
         flood(map, clickX, clickY - 1);
         flood(map, clickX + 1, clickY);
         flood(map, clickX, clickY + 1);
+    }
+
+    public static void setFlag(GameMap map, int clickX, int clickY) {
+        Cell cell = map.getSingleCell(clickX, clickY);
+        if (cell == null)
+            throw new NullPointerException();
+
+        if (cell.getStatus() == CellStatus.HIDDEN) {
+            cell.setStatus(CellStatus.FLAGGED);
+        }
+    }
+    public static void unsetFlag(GameMap map, int clickX, int clickY) {
+        Cell cell = map.getSingleCell(clickX, clickY);
+        if (cell == null)
+            throw new NullPointerException();
+
+        if (cell.getStatus() == CellStatus.FLAGGED) {
+            cell.setStatus(CellStatus.HIDDEN);
+        }
     }
 }

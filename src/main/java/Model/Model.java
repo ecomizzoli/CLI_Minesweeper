@@ -51,11 +51,18 @@ public class Model implements Observable, ModelInterface {
     @Override
     public void subsequentTouch(int clickX, int clickY, GameAction action) {
         
-        if (MapBuilder.hasExploded(gameMap, clickX, clickY)) {
-            this.gameStatus = GameStatus.DIED;
-        } else {
-            MapBuilder.flood(gameMap, clickX, clickY);
+        if (action == GameAction.SETBOMB)
+            MapBuilder.setFlag(gameMap, clickX, clickY);
+        else if (action == GameAction.UNSETBOMB)
+            MapBuilder.unsetFlag(gameMap, clickX, clickY);
+        else {
+            if (MapBuilder.hasExploded(gameMap, clickX, clickY)) {
+                this.gameStatus = GameStatus.DIED;
+            } else {
+                MapBuilder.flood(gameMap, clickX, clickY);
+            }
         }
+
         informObservers();
     }
 
