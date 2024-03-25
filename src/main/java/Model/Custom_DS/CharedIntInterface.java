@@ -3,5 +3,5 @@ package Model.Custom_DS;
 public interface CharedIntInterface {
 
     public int getInteger();
-    public char getChar();
+    public String getString();
 }

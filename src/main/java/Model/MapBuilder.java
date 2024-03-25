@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Random;
 
 import Model.Custom_DS.Cell;
+import Model.Custom_DS.CellStatus;
 import Model.Custom_DS.GameMap;
 import Model.Custom_DS.GameMode;
 
@@ -37,6 +38,8 @@ public abstract class MapBuilder {
             nBombs--;
         }
 
+        // TODO Implement SAFE game mode.
+
         return map;
     }
 
@@ -53,27 +56,36 @@ public abstract class MapBuilder {
                     continue;
 
                 // Read clockwise
-                List<Cell> neighbouringCells = List.of(
-                    map.getSingleCell(i, j+1),
-                    map.getSingleCell(i+1, j+1),
-                    map.getSingleCell(i+1, j),
-                    map.getSingleCell(i+1, j-1),
-                    map.getSingleCell(i, j-1),
-                    map.getSingleCell(i-1, j-1),
-                    map.getSingleCell(i-1, j),
-                    map.getSingleCell(i-1, j+1)
-                );
-
-                int totalBombs = (int) neighbouringCells.stream()
-                    .filter(x -> x == null)
-                    .filter(x -> x.getValue() == -1)
-                    .count();
+                List<Cell> neighbouringCells = getNeighbours(map, i, j);
+                int totalBombs = countBombs(neighbouringCells);
 
                 curCell.setValue(totalBombs);
             }
         }
 
         return map;
+    }
+
+    private static int countBombs(List<Cell> listOfCells) {
+        return (int) listOfCells.stream()
+            .filter(x -> x != null)
+            .filter(x -> x.getValue() == -1)
+            .count();
+    }
+
+    private static List<Cell> getNeighbours(GameMap map, int x, int y) {
+
+        // Read clockwise
+        return List.of(
+            map.getSingleCell(x, y+1),
+            map.getSingleCell(x+1, y+1),
+            map.getSingleCell(x+1, y),
+            map.getSingleCell(x+1, y-1),
+            map.getSingleCell(x, y-1),
+            map.getSingleCell(x-1, y-1),
+            map.getSingleCell(x-1, y),
+            map.getSingleCell(x-1, y+1)
+        );
     }
 
     public static boolean hasExploded(GameMap map, int x, int y) {
@@ -87,7 +99,6 @@ public abstract class MapBuilder {
      * @param map
      * @param clickX
      * @param clickY
-     * @return
      */
     public static void flood(GameMap map, int clickX, int clickY) {
         Cell cell = map.getSingleCell(clickX, clickY);
@@ -97,21 +108,38 @@ public abstract class MapBuilder {
             return;
 
         // BASE 2: already visited
-        if (cell.isVisible())
+        if (cell.getStatus() == CellStatus.VISIBLE)
             return;
             
-        cell.setVisible(true);
+        cell.setStatus(CellStatus.VISIBLE);
         
         // BASE 3: bombs around. Flooding stops
         if (cell.getValue() != 0)
             return;
 
-        // INDUCTION: expand to neighbours
+        // RECURSION: expand to neighbours
         flood(map, clickX - 1, clickY);
         flood(map, clickX, clickY - 1);
         flood(map, clickX + 1, clickY);
         flood(map, clickX, clickY + 1);
+    }
 
+    public static void setFlag(GameMap map, int clickX, int clickY) {
+        Cell cell = map.getSingleCell(clickX, clickY);
+        if (cell == null)
+            throw new NullPointerException();
 
+        if (cell.getStatus() == CellStatus.HIDDEN) {
+            cell.setStatus(CellStatus.FLAGGED);
+        }
+    }
+    public static void unsetFlag(GameMap map, int clickX, int clickY) {
+        Cell cell = map.getSingleCell(clickX, clickY);
+        if (cell == null)
+            throw new NullPointerException();
+
+        if (cell.getStatus() == CellStatus.FLAGGED) {
+            cell.setStatus(CellStatus.HIDDEN);
+        }
     }
 }

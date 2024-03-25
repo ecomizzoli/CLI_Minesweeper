@@ -28,9 +28,10 @@ public class Model implements Observable, ModelInterface {
      * Prepares the map for the first touch. No bombs are placed during this step
      */
     @Override
-    public void initializeMap(int hLength, int vLength, int nBombs) {
+    public void initializeMap(int hLength, int vLength, int nBombs, GameMode mode) {
         this.gameMap = new GameMap(hLength, vLength, nBombs);
         this.gameStatus = GameStatus.RUNNING;
+        this.gameMode = mode;
         this.informObservers();
     }
 
@@ -39,21 +40,29 @@ public class Model implements Observable, ModelInterface {
      */
     @Override
     public void firstTouch(int clickX, int clickY) {
-        this.gameMap = MapBuilder.placeBombs(this.gameMap, this.gameMode, clickX, clickY);
+        MapBuilder.placeBombs(this.gameMap, this.gameMode, clickX, clickY);
+        MapBuilder.fillValues(this.gameMap);
         informObservers();
     }
 
     /**
-     * Handles the input of the user on a map that has been already built
+     * Handles the input of the user on a map that has been already built.
      */
     @Override
     public void subsequentTouch(int clickX, int clickY, GameAction action) {
         
-        if (MapBuilder.hasExploded(gameMap, clickX, clickY)) {
-            this.gameStatus = GameStatus.DIED;
-        } else {
-            MapBuilder.flood(gameMap, clickX, clickY);
+        if (action == GameAction.SETBOMB)
+            MapBuilder.setFlag(gameMap, clickX, clickY);
+        else if (action == GameAction.UNSETBOMB)
+            MapBuilder.unsetFlag(gameMap, clickX, clickY);
+        else {
+            if (MapBuilder.hasExploded(gameMap, clickX, clickY)) {
+                this.gameStatus = GameStatus.DIED;
+            } else {
+                MapBuilder.flood(gameMap, clickX, clickY);
+            }
         }
+
         informObservers();
     }
 
