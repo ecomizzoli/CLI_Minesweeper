@@ -37,6 +37,8 @@ public abstract class MapBuilder {
             nBombs--;
         }
 
+        // TODO Implement SAFE game mode.
+
         return map;
     }
 
@@ -56,7 +58,7 @@ public abstract class MapBuilder {
                 List<Cell> neighbouringCells = getNeighbours(map, i, j);
                 // Set values depending on the bombs
                 int totalBombs = (int) neighbouringCells.stream()
-                    .filter(x -> x == null)
+                    .filter(x -> x != null)
                     .filter(x -> x.getValue() == -1)
                     .count();
 
@@ -109,7 +111,7 @@ public abstract class MapBuilder {
         if (cell.getValue() != 0)
             return;
 
-        // INDUCTION: expand to neighbours
+        // RECURSION: expand to neighbours
         flood(map, clickX - 1, clickY);
         flood(map, clickX, clickY - 1);
         flood(map, clickX + 1, clickY);
