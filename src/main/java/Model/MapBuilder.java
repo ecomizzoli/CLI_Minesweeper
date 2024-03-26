@@ -31,7 +31,7 @@ public abstract class MapBuilder {
             }
 
             Cell cell = cells[newX][newY];
-            if (cell.getValue() == -1) // If bombs already present
+            if (cell.getValue() == -1) // If bomb already present
                 continue;
 
             cell.setValue(-1);
@@ -141,5 +141,10 @@ public abstract class MapBuilder {
         if (cell.getStatus() == CellStatus.FLAGGED) {
             cell.setStatus(CellStatus.HIDDEN);
         }
+    }
+
+    public static void solveNoGuessing(GameMap gameMap, int clickX, int clickY) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'solveNoGuessing'");
     }
 }

@@ -6,6 +6,7 @@ import java.util.List;
 import Enums.GameAction;
 import Enums.GameMode;
 import Enums.GameStatus;
+import Exceptions.MapUnsolvableException;
 import Interfaces.Observable;
 import Interfaces.Observer;
 import Model.Custom_DS.GameMap;
@@ -29,9 +30,18 @@ public class Model implements Observable, ModelInterface {
      */
     @Override
     public void initializeMap(int hLength, int vLength, int nBombs, GameMode mode) {
-        this.gameMap = new GameMap(hLength, vLength, nBombs);
-        this.gameStatus = GameStatus.RUNNING;
         this.gameMode = mode;
+        
+        try {
+            this.gameMap = new GameMap(hLength, vLength, nBombs, mode);
+        } catch (MapUnsolvableException e) {
+        }
+
+        // Only if map can be found, the game is now set. Otherwise, make the user change parameters
+        if (this.gameMap != null) {
+            this.gameStatus = GameStatus.RUNNING;
+        }
+
         this.informObservers();
     }
 
@@ -40,6 +50,11 @@ public class Model implements Observable, ModelInterface {
      */
     @Override
     public void firstTouch(int clickX, int clickY) {
+
+        // TODO What returns?
+        if (this.gameMode == GameMode.NO_GUESS)
+            MapBuilder.solveNoGuessing(this.gameMap, clickX, clickY);
+
         MapBuilder.placeBombs(this.gameMap, this.gameMode, clickX, clickY);
         MapBuilder.fillValues(this.gameMap);
         informObservers();
