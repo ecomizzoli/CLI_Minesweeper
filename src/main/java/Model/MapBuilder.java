@@ -3,10 +3,10 @@ package Model;
 import java.util.List;
 import java.util.Random;
 
+import Enums.CellStatus;
+import Enums.GameMode;
 import Model.Custom_DS.Cell;
-import Model.Custom_DS.CellStatus;
 import Model.Custom_DS.GameMap;
-import Model.Custom_DS.GameMode;
 
 public abstract class MapBuilder {
 

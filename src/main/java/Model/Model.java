@@ -3,12 +3,12 @@ package Model;
 import java.util.ArrayList;
 import java.util.List;
 
+import Enums.GameAction;
+import Enums.GameMode;
+import Enums.GameStatus;
 import Interfaces.Observable;
 import Interfaces.Observer;
-import Model.Custom_DS.GameAction;
 import Model.Custom_DS.GameMap;
-import Model.Custom_DS.GameMode;
-import Model.Custom_DS.GameStatus;
 
 public class Model implements Observable, ModelInterface {
     

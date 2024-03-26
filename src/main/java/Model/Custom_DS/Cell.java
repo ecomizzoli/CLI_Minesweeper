@@ -1,5 +1,7 @@
 package Model.Custom_DS;
 
+import Enums.CellStatus;
+
 public class Cell {
     private CharedInt x;
     private int y;

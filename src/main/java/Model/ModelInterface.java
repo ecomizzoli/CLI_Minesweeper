@@ -1,7 +1,7 @@
 package Model;
 
-import Model.Custom_DS.GameAction;
-import Model.Custom_DS.GameMode;
+import Enums.GameAction;
+import Enums.GameMode;
 
 public interface ModelInterface {
     

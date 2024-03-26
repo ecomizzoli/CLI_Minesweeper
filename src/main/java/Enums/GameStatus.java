@@ -1,4 +1,4 @@
-package Model.Custom_DS;
+package Enums;
 
 public enum GameStatus {
     MENU,

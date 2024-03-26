@@ -1,4 +1,4 @@
-package Model.Custom_DS;
+package Enums;
 
 /**
  * Flagged is only possible if the cell was hidden
