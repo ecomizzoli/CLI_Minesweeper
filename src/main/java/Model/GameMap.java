@@ -1,4 +1,4 @@
-package Model.Custom_DS;
+package Model;
 
 import java.util.List;
 import java.util.Random;
@@ -6,6 +6,7 @@ import java.util.Random;
 import Enums.CellStatus;
 import Enums.GameMode;
 import Exceptions.MapUnsolvableException;
+import Model.Custom_DS.Cell;
 
 public class GameMap {
     private Cell[][] cells;

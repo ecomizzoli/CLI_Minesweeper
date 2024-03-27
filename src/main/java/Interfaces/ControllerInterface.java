@@ -1,4 +1,4 @@
-package Controller;
+package Interfaces;
 
 public interface ControllerInterface {
     

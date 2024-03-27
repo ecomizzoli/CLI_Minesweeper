@@ -1,5 +1,7 @@
 package Model.Custom_DS;
 
+import Interfaces.CharedIntInterface;
+
 /**
  * This class encapsulates a non-negative integer and provides an Excel-like representation 
  */

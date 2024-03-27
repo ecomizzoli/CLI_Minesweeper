@@ -7,9 +7,9 @@ import Enums.GameAction;
 import Enums.GameMode;
 import Enums.GameStatus;
 import Exceptions.MapUnsolvableException;
+import Interfaces.ModelInterface;
 import Interfaces.Observable;
 import Interfaces.Observer;
-import Model.Custom_DS.GameMap;
 
 public class Model implements Observable, ModelInterface {
     

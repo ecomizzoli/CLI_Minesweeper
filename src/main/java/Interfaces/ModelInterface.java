@@ -1,4 +1,4 @@
-package Model;
+package Interfaces;
 
 import Enums.GameAction;
 import Enums.GameMode;

@@ -1,4 +1,4 @@
-package Model.Custom_DS;
+package Interfaces;
 
 public interface CharedIntInterface {
 

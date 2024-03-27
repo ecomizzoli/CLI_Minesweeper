@@ -1,5 +1,7 @@
 package Controller;
 
+import Interfaces.ControllerInterface;
+
 public class Controller implements ControllerInterface {
 
     @Override
