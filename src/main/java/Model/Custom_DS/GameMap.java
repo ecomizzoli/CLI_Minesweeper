@@ -1,5 +1,9 @@
 package Model.Custom_DS;
 
+import java.util.List;
+import java.util.Random;
+
+import Enums.CellStatus;
 import Enums.GameMode;
 import Exceptions.MapUnsolvableException;
 
@@ -18,7 +22,7 @@ public class GameMap {
     public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException {
         
         // TODO Handle too many bombs
-        boolean tooManyBombs = checkDoable(hLength, vLength, nBombs, mode);
+        boolean tooManyBombs = densityCheck(hLength, vLength, nBombs, mode);
         if (tooManyBombs)
             throw new MapUnsolvableException();
 
@@ -31,7 +35,7 @@ public class GameMap {
         this.nBombs = nBombs;
     }
 
-    private boolean checkDoable(int hLength, int vLength, int nBombs, GameMode mode) {
+    private boolean densityCheck(int hLength, int vLength, int nBombs, GameMode mode) {
         int totalCells = hLength * vLength;
 
         switch (mode) {
@@ -52,6 +56,143 @@ public class GameMap {
                 return true;
         }
     }
+
+    public void placeBombs(GameMode mode, int clickX, int clickY) {
+        
+        Cell[][] cells = this.cells;
+        int hLength = cells.length;
+        int vLength = cells[0].length;
+
+        int nBombs = this.nBombs;
+        Random rdm = new Random();
+
+        while (nBombs > 0) {
+            int newX = rdm.nextInt(hLength);
+            int newY = rdm.nextInt(vLength);
+
+            // Check if bombs is inside safe radius of first click
+            if (mode != GameMode.RANDOM) {
+                if (newX >= clickX - 1 && newX <= clickX + 1 &&
+                    newY >= clickY - 1 && newY <= clickY + 1)
+                    continue;
+            }
+
+            Cell cell = cells[newX][newY];
+            if (cell.getValue() == -1) // If bomb already present
+                continue;
+
+            cell.setValue(-1);
+            nBombs--;
+        }
+
+        // TODO Implement SAFE game mode.
+
+    }
+
+    public void fillValues() {
+        // TODO Suboptimal
+        Cell[][] cells = this.cells;
+
+        for (int i = 0; i < cells.length; i++) {
+            for (int j = 0; j < cells[0].length; j++) {
+
+                // If bombs, nothing to do
+                Cell curCell = cells[i][j];
+                if (curCell.getValue() == -1)
+                    continue;
+
+                // Read clockwise
+                List<Cell> neighbouringCells = this.getNeighbours(i, j);
+                int totalBombs = this.countBombs(neighbouringCells);
+
+                curCell.setValue(totalBombs);
+            }
+        }
+    }
+
+    private int countBombs(List<Cell> listOfCells) {
+        return (int) listOfCells.stream()
+            .filter(x -> x != null)
+            .filter(x -> x.getValue() == -1)
+            .count();
+    }
+
+    private List<Cell> getNeighbours(int x, int y) {
+
+        // Read clockwise
+        return List.of(
+            this.getSingleCell(x, y+1),
+            this.getSingleCell(x+1, y+1),
+            this.getSingleCell(x+1, y),
+            this.getSingleCell(x+1, y-1),
+            this.getSingleCell(x, y-1),
+            this.getSingleCell(x-1, y-1),
+            this.getSingleCell(x-1, y),
+            this.getSingleCell(x-1, y+1)
+        );
+    }
+
+    public boolean hasExploded(int x, int y) {
+        Cell clickedCell = this.getSingleCell(x, y);
+
+        return clickedCell.getValue() == -1;
+    }
+
+    /**
+     * Click is normal. No set/unset actions
+     * @param map
+     * @param clickX
+     * @param clickY
+     */
+    public void flood(int clickX, int clickY) {
+        Cell cell = this.getSingleCell(clickX, clickY);
+
+        // BASE 1: fell out of the map
+        if (cell == null)
+            return;
+
+        // BASE 2: already visited
+        if (cell.getStatus() == CellStatus.VISIBLE)
+            return;
+            
+        cell.setStatus(CellStatus.VISIBLE);
+        
+        // BASE 3: bombs around. Flooding stops
+        if (cell.getValue() != 0)
+            return;
+
+        // RECURSION: expand to neighbours
+        this.flood(clickX - 1, clickY);
+        this.flood(clickX, clickY - 1);
+        this.flood(clickX + 1, clickY);
+        this.flood(clickX, clickY + 1);
+    }
+
+    public void setFlag(int clickX, int clickY) {
+        Cell cell = this.getSingleCell(clickX, clickY);
+        if (cell == null)
+            throw new NullPointerException();
+
+        if (cell.getStatus() == CellStatus.HIDDEN) {
+            cell.setStatus(CellStatus.FLAGGED);
+        }
+    }
+    public void unsetFlag(int clickX, int clickY) {
+        Cell cell = this.getSingleCell(clickX, clickY);
+        if (cell == null)
+            throw new NullPointerException();
+
+        if (cell.getStatus() == CellStatus.FLAGGED) {
+            cell.setStatus(CellStatus.HIDDEN);
+        }
+    }
+
+    public void solveNoGuessing(int clickX, int clickY) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'solveNoGuessing'");
+    }
+
+    // GETTERS AND SETTERS
 
     /**
      * Returns value of cell given

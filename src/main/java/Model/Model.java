@@ -53,10 +53,10 @@ public class Model implements Observable, ModelInterface {
 
         // TODO What returns?
         if (this.gameMode == GameMode.NO_GUESS)
-            MapBuilder.solveNoGuessing(this.gameMap, clickX, clickY);
+            this.gameMap.solveNoGuessing(clickX, clickY);
 
-        MapBuilder.placeBombs(this.gameMap, this.gameMode, clickX, clickY);
-        MapBuilder.fillValues(this.gameMap);
+        this.gameMap.placeBombs(this.gameMode, clickX, clickY);
+        this.gameMap.fillValues();
         informObservers();
     }
 
@@ -67,14 +67,14 @@ public class Model implements Observable, ModelInterface {
     public void subsequentTouch(int clickX, int clickY, GameAction action) {
         
         if (action == GameAction.SETBOMB)
-            MapBuilder.setFlag(gameMap, clickX, clickY);
+            this.gameMap.setFlag(clickX, clickY);
         else if (action == GameAction.UNSETBOMB)
-            MapBuilder.unsetFlag(gameMap, clickX, clickY);
+            this.gameMap.unsetFlag(clickX, clickY);
         else {
-            if (MapBuilder.hasExploded(gameMap, clickX, clickY)) {
+            if (this.gameMap.hasExploded(clickX, clickY)) {
                 this.gameStatus = GameStatus.DIED;
             } else {
-                MapBuilder.flood(gameMap, clickX, clickY);
+                this.gameMap.flood(clickX, clickY);
             }
         }
 
