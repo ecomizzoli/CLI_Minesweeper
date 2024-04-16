@@ -7,7 +7,11 @@ import Enums.CellStatus;
 import Enums.GameMode;
 import Exceptions.MapUnsolvableException;
 import Model.Custom_DS.Cell;
+import Model.Planning.MapFinder;
 
+/**
+ * Is a single instance whose job is to represent the game map and every other parameter required to its building
+ */
 public class GameMap {
     private Cell[][] cells;
     private final int nBombs;
@@ -18,11 +22,10 @@ public class GameMap {
      * @param hLength Number of possible x values
      * @param vLength Number of possible y values
      * @param nBombs Number of bombs to be put on the map
-     * @throws MapUnsolvableException 
+     * @throws MapUnsolvableException if there are too many bombs
      */
     public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException {
         
-        // TODO Handle too many bombs
         boolean tooManyBombs = densityCheck(hLength, vLength, nBombs, mode);
         if (tooManyBombs)
             throw new MapUnsolvableException();
@@ -41,7 +44,7 @@ public class GameMap {
 
         switch (mode) {
             case RANDOM:
-                // If all cells with bombs => impossible
+                // If all cells with bombs -> impossible
                 if (nBombs >= totalCells)
                     return false;
                 return true;
@@ -58,7 +61,7 @@ public class GameMap {
         }
     }
 
-    public void placeBombs(GameMode mode, int clickX, int clickY) {
+    public void placeRandomly(GameMode mode, int clickX, int clickY) {
         
         Cell[][] cells = this.cells;
         int hLength = cells.length;
@@ -90,6 +93,11 @@ public class GameMap {
 
     }
 
+    public void placePrecisely(Object object) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'placePrecisely'");
+    }
+
     public void fillValues() {
         // TODO Suboptimal
         Cell[][] cells = this.cells;
@@ -118,7 +126,11 @@ public class GameMap {
             .count();
     }
 
-    private List<Cell> getNeighbours(int x, int y) {
+    public List<Cell> getNeighbours(Cell cell) {
+        return getNeighbours(cell.getX().getInteger(), cell.getY());
+    }
+
+    public List<Cell> getNeighbours(int x, int y) {
 
         // Read clockwise
         return List.of(
@@ -188,9 +200,8 @@ public class GameMap {
         }
     }
 
-    public void solveNoGuessing(int clickX, int clickY) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'solveNoGuessing'");
+    public void fillNoGuessing(int clickX, int clickY) {
+        this.cells = MapFinder.solve(this.cells.length, this.cells[0].length, clickX, clickY, nBombs);
     }
 
     // GETTERS AND SETTERS
@@ -217,4 +228,5 @@ public class GameMap {
     public int getnBombs() {
         return nBombs;
     }
+
 }

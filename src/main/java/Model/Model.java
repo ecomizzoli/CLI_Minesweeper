@@ -11,6 +11,9 @@ import Interfaces.ModelInterface;
 import Interfaces.Observable;
 import Interfaces.Observer;
 
+/**
+ * Class that represents the state of the program in which the game is run.
+ */
 public class Model implements Observable, ModelInterface {
     
     private List<Observer> observers;
@@ -52,10 +55,13 @@ public class Model implements Observable, ModelInterface {
     public void firstTouch(int clickX, int clickY) {
 
         // TODO What returns?
-        if (this.gameMode == GameMode.NO_GUESS)
-            this.gameMap.solveNoGuessing(clickX, clickY);
+        if (this.gameMode == GameMode.NO_GUESS) {
+            this.gameMap.fillNoGuessing(clickX, clickY);
+            this.gameMap.placePrecisely(null);
+        } else {
+            this.gameMap.placeRandomly(this.gameMode, clickX, clickY);
+        }
 
-        this.gameMap.placeBombs(this.gameMode, clickX, clickY);
         this.gameMap.fillValues();
         informObservers();
     }
