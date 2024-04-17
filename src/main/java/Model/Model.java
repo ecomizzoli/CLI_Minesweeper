@@ -54,10 +54,8 @@ public class Model implements Observable, ModelInterface {
     @Override
     public void firstTouch(int clickX, int clickY) {
 
-        // TODO What returns?
         if (this.gameMode == GameMode.NO_GUESS) {
-            this.gameMap.fillNoGuessing(clickX, clickY);
-            this.gameMap.placePrecisely(null);
+            this.gameMap.findNoGuessMap(clickX, clickY);
         } else {
             this.gameMap.placeRandomly(this.gameMode, clickX, clickY);
         }
@@ -72,16 +70,23 @@ public class Model implements Observable, ModelInterface {
     @Override
     public void subsequentTouch(int clickX, int clickY, GameAction action) {
         
+        boolean error = false;
+
         if (action == GameAction.SETBOMB)
-            this.gameMap.setFlag(clickX, clickY);
+            error = this.gameMap.setFlag(clickX, clickY);
         else if (action == GameAction.UNSETBOMB)
-            this.gameMap.unsetFlag(clickX, clickY);
+            error = this.gameMap.unsetFlag(clickX, clickY);
         else {
             if (this.gameMap.hasExploded(clickX, clickY)) {
                 this.gameStatus = GameStatus.DIED;
             } else {
                 this.gameMap.flood(clickX, clickY);
             }
+        }
+
+        if (error) {
+            System.err.println("Cell at (" + clickX + ", " + clickY + ") does not exist!");
+            System.exit(1);
         }
 
         informObservers();

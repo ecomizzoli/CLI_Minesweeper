@@ -119,11 +119,10 @@ public abstract class AutoSolver {
      * @return returns set of cells that are visible and have at least one bomb around them.
      */
     private static Set<Cell> getNumberedCells(GameMap map) {
-        return Arrays.stream(map.getCells())
+        return Arrays.stream(map.getGrid().getCells())
             .flatMap(Arrays::stream)
             .filter(x -> x.getValue() >= 1)
             .collect(Collectors.toSet());
-
     }
 
 }

@@ -1,8 +1,9 @@
 package Model.Custom_DS;
 
 import Enums.CellStatus;
+import Interfaces.CellInterface;
 
-public class Cell {
+public class Cell implements CellInterface {
     private CharedInt x;
     private int y;
 
@@ -17,24 +18,54 @@ public class Cell {
         this.cellStatus = CellStatus.HIDDEN;
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if ( !(other instanceof Cell) ) return false;
+
+        Cell that = (Cell) other;
+        if (!this.x.equals(that.getX())) return false;
+        if (this.y != that.getY()) return false;
+        if (this.value != that.getValue()) return false;
+        if (this.cellStatus != that.getStatus()) return false;
+
+        return true;
+    }
+
+    public Cell copy() {
+        Cell newCell = new Cell(this.x.getInteger(), this.y);
+        newCell.setValue(this.getValue());
+        newCell.setStatus(this.getStatus());
+
+        return newCell;
+    }
+
+    @Override
+    public String toString() {
+        return "(" + this.x.getString() + ", " + this.y + ")";
+    }
+
+    @Override
     public CharedInt getX() {
         return x;
     }
     public void setX(CharedInt x) {
         this.x = x;
     }
+    @Override
     public int getY() {
         return y;
     }
     public void setY(int y) {
         this.y = y;
     }
+    @Override
     public int getValue() {
         return value;
     }
     public void setValue(int value) {
         this.value = value;
     }
+    @Override
     public CellStatus getStatus() {
         return this.cellStatus;
     }

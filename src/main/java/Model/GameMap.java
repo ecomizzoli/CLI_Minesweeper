@@ -13,7 +13,7 @@ import Model.Planning.MapFinder;
  * Is a single instance whose job is to represent the game map and every other parameter required to its building
  */
 public class GameMap {
-    private Cell[][] cells;
+    private Grid grid;
     private final int nBombs;
 
     /**
@@ -30,15 +30,18 @@ public class GameMap {
         if (tooManyBombs)
             throw new MapUnsolvableException();
 
-        this.cells = new Cell[hLength][vLength];
-        for (int i = 0; i < this.cells.length; i++) {
-            for (int j = 0; j < this.cells[0].length; j++) {
-                this.cells[i][j] = new Cell(i, j);
-            }
-        }
+        this.grid = new Grid(hLength, vLength);
         this.nBombs = nBombs;
     }
 
+    /**
+     * 
+     * @param hLength of the map
+     * @param vLength of the map
+     * @param nBombs on the map
+     * @param mode the gameMode used
+     * @return false if there's surely no way of having a solvable map with these many bombs
+     */
     private boolean densityCheck(int hLength, int vLength, int nBombs, GameMode mode) {
         int totalCells = hLength * vLength;
 
@@ -63,14 +66,14 @@ public class GameMap {
 
     public void placeRandomly(GameMode mode, int clickX, int clickY) {
         
-        Cell[][] cells = this.cells;
+        Cell[][] cells = this.grid.getCells();
         int hLength = cells.length;
         int vLength = cells[0].length;
 
-        int nBombs = this.nBombs;
+        int bombsToPlace = this.nBombs;
         Random rdm = new Random();
 
-        while (nBombs > 0) {
+        while (bombsToPlace > 0) {
             int newX = rdm.nextInt(hLength);
             int newY = rdm.nextInt(vLength);
 
@@ -86,21 +89,22 @@ public class GameMap {
                 continue;
 
             cell.setValue(-1);
-            nBombs--;
+            bombsToPlace--;
         }
-
-        // TODO Implement SAFE game mode.
-
     }
 
-    public void placePrecisely(Object object) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'placePrecisely'");
+    public void findNoGuessMap(int clickX, int clickY) {
+        MapFinder finder = new MapFinder(this, clickX, clickY);
+        Grid grid = finder.findSolution(null);
+        this.grid = grid;
     }
 
+    /**
+     * Changes the values of cells in accordance to the present bombs
+     */
     public void fillValues() {
         // TODO Suboptimal
-        Cell[][] cells = this.cells;
+        Cell[][] cells = this.grid.getCells();
 
         for (int i = 0; i < cells.length; i++) {
             for (int j = 0; j < cells[0].length; j++) {
@@ -121,7 +125,6 @@ public class GameMap {
 
     private int countBombs(List<Cell> listOfCells) {
         return (int) listOfCells.stream()
-            .filter(x -> x != null)
             .filter(x -> x.getValue() == -1)
             .count();
     }
@@ -130,23 +133,38 @@ public class GameMap {
         return getNeighbours(cell.getX().getInteger(), cell.getY());
     }
 
+    /**
+     * @param x
+     * @param y
+     * @return returns list of non-null neighbours around coordinates x, y.
+     */
     public List<Cell> getNeighbours(int x, int y) {
 
         // Read clockwise
-        return List.of(
-            this.getSingleCell(x, y+1),
-            this.getSingleCell(x+1, y+1),
-            this.getSingleCell(x+1, y),
-            this.getSingleCell(x+1, y-1),
-            this.getSingleCell(x, y-1),
-            this.getSingleCell(x-1, y-1),
-            this.getSingleCell(x-1, y),
-            this.getSingleCell(x-1, y+1)
-        );
+        List<Cell> neighbours = List.of(
+                this.grid.get(x, y+1),
+                this.grid.get(x+1, y+1),
+                this.grid.get(x+1, y),
+                this.grid.get(x+1, y-1),
+                this.grid.get(x, y-1),
+                this.grid.get(x-1, y-1),
+                this.grid.get(x-1, y),
+                this.grid.get(x-1, y+1)
+            );
+        
+            return neighbours.stream()
+                .filter(el -> el != null)
+                .toList();
     }
 
+    /**
+     * 
+     * @param x
+     * @param y
+     * @return returns true if the bomb in x, y has a bomb
+     */
     public boolean hasExploded(int x, int y) {
-        Cell clickedCell = this.getSingleCell(x, y);
+        Cell clickedCell = this.grid.get(x, y);
 
         return clickedCell.getValue() == -1;
     }
@@ -158,7 +176,7 @@ public class GameMap {
      * @param clickY
      */
     public void flood(int clickX, int clickY) {
-        Cell cell = this.getSingleCell(clickX, clickY);
+        Cell cell = this.grid.get(clickX, clickY);
 
         // BASE 1: fell out of the map
         if (cell == null)
@@ -174,6 +192,8 @@ public class GameMap {
         if (cell.getValue() != 0)
             return;
 
+        // TODO 8 dimensions?
+
         // RECURSION: expand to neighbours
         this.flood(clickX - 1, clickY);
         this.flood(clickX, clickY - 1);
@@ -181,52 +201,38 @@ public class GameMap {
         this.flood(clickX, clickY + 1);
     }
 
-    public void setFlag(int clickX, int clickY) {
-        Cell cell = this.getSingleCell(clickX, clickY);
-        if (cell == null)
-            throw new NullPointerException();
+    public boolean setFlag(int clickX, int clickY) {
+        Cell cell = this.grid.get(clickX, clickY);
+        if (cell == null) {
+            return false;
+        }
 
         if (cell.getStatus() == CellStatus.HIDDEN) {
             cell.setStatus(CellStatus.FLAGGED);
         }
+        return true;
     }
-    public void unsetFlag(int clickX, int clickY) {
-        Cell cell = this.getSingleCell(clickX, clickY);
+    public boolean unsetFlag(int clickX, int clickY) {
+        Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)
-            throw new NullPointerException();
+            return false;
 
         if (cell.getStatus() == CellStatus.FLAGGED) {
             cell.setStatus(CellStatus.HIDDEN);
         }
-    }
-
-    public void fillNoGuessing(int clickX, int clickY) {
-        this.cells = MapFinder.solve(this.cells.length, this.cells[0].length, clickX, clickY, nBombs);
+        return true;
     }
 
     // GETTERS AND SETTERS
 
-    /**
-     * Returns value of cell given
-     * @param x coordinate
-     * @param y coordinate
-     * @return Cell
-     */
-    public Cell getSingleCell(int x, int y) {
-        if (x < 0 || x >= cells.length) return null;
-        if (y < 0 || y >= cells[0].length) return null;
-
-        return cells[x][y];
-    }
-
-    public Cell[][] getCells() {
-        return cells;
-    }
-    public void setCells(Cell[][] cells) {
-        this.cells = cells;
+    public Grid getGrid() {
+        return this.grid;
     }
     public int getnBombs() {
         return nBombs;
+    }
+    public void setGrid(Grid grid) {
+        this.grid = grid;
     }
 
 }

@@ -49,4 +49,9 @@ public class CharedInt implements CharedIntInterface {
     public String getString() {
         return this.string;
     }
+    @Override
+    public boolean equals(Object other) {
+        if ( !(other instanceof CharedInt) ) return false;
+        return this.value == ((CharedInt)other).getInteger();
+    }
 }
