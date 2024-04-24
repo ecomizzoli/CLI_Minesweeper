@@ -26,9 +26,9 @@ public class GameMap {
      */
     public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException {
         
-        boolean tooManyBombs = densityCheck(hLength, vLength, nBombs, mode);
-        if (tooManyBombs)
-            throw new MapUnsolvableException();
+//        boolean tooManyBombs = densityCheck(hLength, vLength, nBombs, mode);
+//        if (tooManyBombs)
+//            throw new MapUnsolvableException();
 
         this.grid = new Grid(hLength, vLength);
         this.nBombs = nBombs;
@@ -171,7 +171,7 @@ public class GameMap {
 
     /**
      * Click is normal. No set/unset actions
-     * @param map
+     * // @param map
      * @param clickX
      * @param clickY
      */

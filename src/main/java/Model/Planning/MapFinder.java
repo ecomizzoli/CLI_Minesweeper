@@ -18,8 +18,8 @@ public class MapFinder {
 
         Grid startGrid = map.getGrid();
         startGrid = startGrid.copy();
-        startGrid = fillMap(startGrid);
-        startGrid = makeStartSafe(startGrid, this.clickX, this.clickY);
+//        startGrid = fillMap(startGrid);
+//        startGrid = makeStartSafe(startGrid, this.clickX, this.clickY);
         this.initialState = startGrid;
     }
 
@@ -27,16 +27,16 @@ public class MapFinder {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'findSolution'");
     }
-    private Grid fillMap(Grid startGrid) {
-        Cell[][] cells = startGrid.getCells();
-
-        for (int i = 0; i < cells.length; i++) {
-            for (int j = 0; j < cells[0].length; j++) {
-                cells[i][j].setValue(-1);
-            }
-        }
-    }
-    private Grid makeStartSafe(Grid startGrid, int x, int y) {
-        
-    }
+//    private Grid fillMap(Grid startGrid) {
+//        Cell[][] cells = startGrid.getCells();
+//
+//        for (int i = 0; i < cells.length; i++) {
+//            for (int j = 0; j < cells[0].length; j++) {
+//                cells[i][j].setValue(-1);
+//            }
+//        }
+//    }
+//    private Grid makeStartSafe(Grid startGrid, int x, int y) {
+//
+//    }
 }

@@ -1,14 +1,29 @@
 package View;
 
 import Interfaces.ViewInterface;
+import Model.Custom_DS.Cell;
 import Model.GameMap;
+import Model.Grid;
 
 public class View implements ViewInterface {
 
     @Override
     public void printMap(GameMap map) {
+        Grid grid = map.getGrid();
+        Cell[][] cells = grid.getCells();
+        for (int i = 0; i < cells.length; i++) {
+            for (int j = 0; j < cells[i].length; j++) {
+                printCell(cells[i][j]);
+            }
+        }
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'printMap'");
+        // throw new UnsupportedOperationException("Unimplemented method 'printMap'");
+    }
+
+    private void printCell(Cell cell) {
+        System.out.print("-----\n");
+        System.out.print("-   -\n");
+        System.out.print("-----");
     }
 
     @Override
