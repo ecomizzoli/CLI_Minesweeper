@@ -1,5 +1,6 @@
 package Main;
 import Controller.Controller;
+import Enums.GameMode;
 import Model.Model;
 import View.View;
 
@@ -11,5 +12,9 @@ public class Main {
 
     public static void main(String[] args) {
         // Add your part
+        MODEL.initializeMap(4, 4, 1, GameMode.RANDOM);
+        MODEL.firstTouch(1, 2);
+
+        System.out.println("Done");
     }
 }

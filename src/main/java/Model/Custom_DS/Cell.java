@@ -2,8 +2,9 @@ package Model.Custom_DS;
 
 import Enums.CellStatus;
 import Interfaces.CellInterface;
+import Interfaces.CopyableInterface;
 
-public class Cell implements CellInterface {
+public class Cell implements CellInterface, CopyableInterface<Cell> {
     private CharedInt x;
     private int y;
 
@@ -11,10 +12,13 @@ public class Cell implements CellInterface {
     private CellStatus cellStatus;
 
     public Cell(int x, int y) {
+        this(x, y, 0);
+    }
+    public Cell(int x, int y, int value) {
         this.x = new CharedInt(x);
         this.y = y;
 
-        this.value = 0;
+        this.value = value;
         this.cellStatus = CellStatus.HIDDEN;
     }
 
@@ -31,6 +35,7 @@ public class Cell implements CellInterface {
         return true;
     }
 
+    @Override
     public Cell copy() {
         Cell newCell = new Cell(this.x.getInteger(), this.y);
         newCell.setValue(this.getValue());

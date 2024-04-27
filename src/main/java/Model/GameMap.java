@@ -1,18 +1,22 @@
 package Model;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
 import Enums.CellStatus;
 import Enums.GameMode;
 import Exceptions.MapUnsolvableException;
+import Interfaces.CopyableInterface;
 import Model.Custom_DS.Cell;
 import Model.Planning.MapFinder;
 
 /**
  * Is a single instance whose job is to represent the game map and every other parameter required to its building
  */
-public class GameMap {
+public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> {
     private Grid grid;
     private final int nBombs;
 
@@ -26,12 +30,27 @@ public class GameMap {
      */
     public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException {
         
-        boolean tooManyBombs = densityCheck(hLength, vLength, nBombs, mode);
-        if (tooManyBombs)
+        boolean densityFine = densityCheck(hLength, vLength, nBombs, mode);
+        if (!densityFine)
             throw new MapUnsolvableException();
 
         this.grid = new Grid(hLength, vLength);
         this.nBombs = nBombs;
+    }
+    private GameMap(Grid grid, int nBombs) {
+        this.grid = grid.copy();
+        this.nBombs = nBombs;
+    }
+
+    @Override
+    public GameMap copy() {
+        GameMap newMap = new GameMap(this.grid, this.nBombs);
+        return newMap;
+    }
+
+    @Override
+    public int compareTo(GameMap o) {
+        return this.countBombs() - o.countBombs();
     }
 
     /**
@@ -116,23 +135,38 @@ public class GameMap {
 
                 // Read clockwise
                 List<Cell> neighbouringCells = this.getNeighbours(i, j);
-                int totalBombs = this.countBombs(neighbouringCells);
+                int totalBombs = countBombs(neighbouringCells);
 
                 curCell.setValue(totalBombs);
             }
         }
     }
 
-    private int countBombs(List<Cell> listOfCells) {
+    public List<Cell> getCellsWithBombs() {
+        return getCellsFilteringBombs(true);
+    }
+    public List<Cell> getCellsWithoutBombs() {
+        return getCellsFilteringBombs(false);
+    }
+    private List<Cell> getCellsFilteringBombs(boolean yes) {
+        return this.grid.getFlatListOfCells().stream()
+            .filter(x -> yes == (x.getValue() == -1))
+            .toList();
+    }
+
+    public int countBombs() {
+        return countBombs(this.getCellsWithBombs());
+    }
+    public static int countBombs(List<Cell> listOfCells) {
         return (int) listOfCells.stream()
-            .filter(x -> x.getValue() == -1)
-            .count();
+                .filter(x -> x.getValue() == -1)
+                .count();
     }
 
     public List<Cell> getNeighbours(Cell cell) {
         return getNeighbours(cell.getX().getInteger(), cell.getY());
     }
-
+    
     /**
      * @param x
      * @param y
@@ -141,20 +175,19 @@ public class GameMap {
     public List<Cell> getNeighbours(int x, int y) {
 
         // Read clockwise
-        List<Cell> neighbours = List.of(
-                this.grid.get(x, y+1),
-                this.grid.get(x+1, y+1),
-                this.grid.get(x+1, y),
-                this.grid.get(x+1, y-1),
-                this.grid.get(x, y-1),
-                this.grid.get(x-1, y-1),
-                this.grid.get(x-1, y),
-                this.grid.get(x-1, y+1)
-            );
+        List<Cell> neighbours = new LinkedList<>();
+        neighbours.add(this.grid.get(x, y+1));
+        neighbours.add(this.grid.get(x+1, y+1));
+        neighbours.add(this.grid.get(x+1, y));
+        neighbours.add(this.grid.get(x+1, y-1));
+        neighbours.add(this.grid.get(x, y-1));
+        neighbours.add(this.grid.get(x-1, y-1));
+        neighbours.add(this.grid.get(x-1, y));
+        neighbours.add(this.grid.get(x-1, y+1));
         
-            return neighbours.stream()
-                .filter(el -> el != null)
-                .toList();
+        return neighbours.stream()
+            .filter(el -> el != null)
+            .toList();
     }
 
     /**
@@ -170,7 +203,7 @@ public class GameMap {
     }
 
     /**
-     * Click is normal. No set/unset actions
+     * Uncovers hidden cells depending on where the click was done
      * @param map
      * @param clickX
      * @param clickY
@@ -192,20 +225,21 @@ public class GameMap {
         if (cell.getValue() != 0)
             return;
 
-        // TODO 8 dimensions?
-
-        // RECURSION: expand to neighbours
-        this.flood(clickX - 1, clickY);
-        this.flood(clickX, clickY - 1);
-        this.flood(clickX + 1, clickY);
-        this.flood(clickX, clickY + 1);
+        // RECURSION: expand to neighbours. Read clockwise
+        flood(clickX, clickY + 1);
+        flood(clickX + 1, clickY + 1);
+        flood(clickX + 1, clickY);
+        flood(clickX + 1, clickY - 1);
+        flood(clickX, clickY - 1);
+        flood(clickX - 1, clickY - 1);
+        flood(clickX - 1, clickY);
+        flood(clickX - 1, clickY + 1);
     }
 
     public boolean setFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
-        if (cell == null) {
+        if (cell == null)
             return false;
-        }
 
         if (cell.getStatus() == CellStatus.HIDDEN) {
             cell.setStatus(CellStatus.FLAGGED);
@@ -234,5 +268,4 @@ public class GameMap {
     public void setGrid(Grid grid) {
         this.grid = grid;
     }
-
 }

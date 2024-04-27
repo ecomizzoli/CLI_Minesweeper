@@ -1,28 +1,22 @@
 package Model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import Enums.GameAction;
 import Enums.GameMode;
 import Enums.GameStatus;
 import Exceptions.MapUnsolvableException;
 import Interfaces.ModelInterface;
-import Interfaces.Observable;
-import Interfaces.Observer;
+import Main.Main;
 
 /**
  * Class that represents the state of the program in which the game is run.
  */
-public class Model implements Observable, ModelInterface {
+public class Model implements ModelInterface {
     
-    private List<Observer> observers;
     private GameMap gameMap;
     private GameStatus gameStatus;
     private GameMode gameMode;
 
     public Model() {
-        this.observers = new ArrayList<Observer>();
         this.gameStatus = GameStatus.MENU;
     }
 
@@ -38,14 +32,15 @@ public class Model implements Observable, ModelInterface {
         try {
             this.gameMap = new GameMap(hLength, vLength, nBombs, mode);
         } catch (MapUnsolvableException e) {
+            Main.VIEW.unsolvableError();
         }
-
+        
         // Only if map can be found, the game is now set. Otherwise, make the user change parameters
         if (this.gameMap != null) {
             this.gameStatus = GameStatus.RUNNING;
         }
-
-        this.informObservers();
+        
+        Main.VIEW.printMap(this.gameMap);
     }
 
     /**
@@ -61,7 +56,7 @@ public class Model implements Observable, ModelInterface {
         }
 
         this.gameMap.fillValues();
-        informObservers();
+        Main.VIEW.printMap(this.gameMap);
     }
 
     /**
@@ -89,22 +84,7 @@ public class Model implements Observable, ModelInterface {
             System.exit(1);
         }
 
-        informObservers();
-    }
-
-    // OBSERVER Stuff
-
-    @Override
-    public void addObserver(Observer observer) {
-        this.observers.add(observer);
-    }
-    @Override
-    public void removeObserver(Observer observer) {
-        this.observers.remove(observer);
-    }
-    @Override
-    public void informObservers() {
-        this.observers.forEach(x -> x.update(this));
+        Main.VIEW.printMap(this.gameMap);
     }
 
     // GETTERS / SETTERS
