@@ -1,6 +1,7 @@
 package Model.Planning;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -19,56 +20,88 @@ public abstract class AutoSolver {
      *      <li>If the number of nearby flags is equal to the value of the cell -> all other uncovered cells can be uncovered</li>
             <li>If the number of hidden cells is equal to the value of the cell -> all uncovered cells can be flagged</li>
         </ol>
-     * @param map Map with at least the bombs. Values should not be filled.
+     * @param inputMap Map with at least the bombs.
      * @return returns if the map can be solved with the previous assumptions
      */
-    public static boolean isAutoSolvable(GameMap map) {
+    public static boolean isAutoSolvable(GameMap inputMap, int clickX, int clickY) {
+        GameMap map = inputMap.copy(); // Make copy to avoid collateral changes
+
         map.fillValues();
+        map.flood(clickX, clickY);
+
+        Cell initialCell = map.getGrid().get(clickX, clickY);
+        if (initialCell == null) return false;
+        initialCell.setStatus(CellStatus.VISIBLE);
 
         int nBombs = map.getnBombs();
-        Set<Cell> setOfNumberedCells = getNumberedCells(map);
-        Cell[] iteratedCells = setOfNumberedCells.toArray(new Cell[0]); // Make copy to avoid concurrentException
+        Set<Cell> curCells = getVisibleAndNumberedCells(map);
 
+        // Different from "seenCells". Here are cells that have no utility in solving the problem. They might be re-added by expansions of nearby cells.
+        Set<Cell> exhaustedCells = new HashSet<>();
+        
+        Cell[] iteratedCells = curCells.toArray(new Cell[0]); // Make copy to avoid concurrentException
         List<Cell> neighbours;
-        int flags = 0;
+        int nFlags = 0;
         boolean madeProgress = false;
 
         while (true) {
             for (Cell cell : iteratedCells) {
                 neighbours = map.getNeighbours(cell);
-    
-                // 1. #FLAGS == Cell value -> uncover other hidden neighbours
-                if (areNeighbouringCellsUncoverable(cell.getValue(), neighbours)) {
+
+                
+                // Exhausted cells are not considered
+                if (exhaustedCells.contains(cell)) {
+                    curCells.remove(cell);
+                    continue;
+                }
+                
+                // If 0-cell -> flood. Cell is now exhausted
+                if (cell.getValue() == 0) {
+                    curCells.remove(cell);
+                    exhaustedCells.add(cell);
+                    
+                    map.flood(cell.getX().getInteger(), cell.getY());
+                    curCells.addAll(getVisibleAndNumberedCells(map));
+                    
+                    madeProgress = true;
+                }
+                
+                // NUMBERED CELLS
+                
+                // 1. #Flags == Cell value -> uncover other hidden neighbours
+                else if (areNeighbouringCellsUncoverable(cell.getValue(), neighbours)) {
                     List<Cell> getUncoverableNeighbours = getHiddenNeighbours(neighbours);
                     uncoverUnflagged(getUncoverableNeighbours);
                     
-                    setOfNumberedCells.addAll(getUncoverableNeighbours);
-                    setOfNumberedCells.remove(cell);
-    
+                    curCells.addAll(getUncoverableNeighbours);
+                    curCells.remove(cell);
+                    exhaustedCells.add(cell); // cell exhausted
+                    
                     madeProgress = true;
                 }
-    
+                
                 // 2. #Hidden == Cell value -> flag all hidden neighbours
                 else if (areNeighbouringCellsFlaggable(cell.getValue(), neighbours)) {
                     flagUncovered(neighbours);
                     
-                    setOfNumberedCells.remove(cell);
-    
-                    flags += cell.getValue();
+                    curCells.remove(cell);
+                    exhaustedCells.add(cell);
+                    
+                    nFlags += cell.getValue();
                     madeProgress = true;
                 }
             }
             
             // All bombs found?
-            if (flags == nBombs) return true;
-
+            if (nFlags == nBombs) return true;
+            
             // If not all bombs found and no progress done
             if (!madeProgress)
-                return false;
-
+            return false;
+            
             // Recycle through all cells, and obtain other stuff
             madeProgress = false;
-            iteratedCells = setOfNumberedCells.toArray(new Cell[0]);
+            iteratedCells = curCells.toArray(new Cell[0]);
         }
     }
 
@@ -81,7 +114,7 @@ public abstract class AutoSolver {
     }
     private static boolean areNeighbouringCellsFlaggable(int value, List<Cell> neighbours) {
         int numOfHidden = (int) neighbours.stream()
-            .filter(x -> x.getStatus() == CellStatus.HIDDEN)
+            .filter(x -> x.getStatus() != CellStatus.VISIBLE) // Hidden or already flagged
             .count();
 
         return numOfHidden == value;
@@ -116,11 +149,12 @@ public abstract class AutoSolver {
 
     /**
      * @param map in which cells are located
-     * @return returns set of cells that are visible and have at least one bomb around them.
+     * @return returns set of cells that are visible.
      */
-    private static Set<Cell> getNumberedCells(GameMap map) {
+    private static Set<Cell> getVisibleAndNumberedCells(GameMap map) {
         return Arrays.stream(map.getGrid().getCells())
             .flatMap(Arrays::stream)
+            .filter(x -> x.getStatus() == CellStatus.VISIBLE)
             .filter(x -> x.getValue() >= 1)
             .collect(Collectors.toSet());
     }

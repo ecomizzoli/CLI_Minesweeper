@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import Enums.CellStatus;
 import Interfaces.CopyableInterface;
 import Model.Custom_DS.Cell;
 
@@ -108,5 +109,27 @@ public class Grid implements CopyableInterface<Grid> {
         }
 
         return newGrid;
+    }
+
+    @Override
+    public String toString() {
+        StringBuffer buf = new StringBuffer();
+        for (int j = 0; j < this.cells[0].length; j++) {
+            for (int i = 0; i < this.cells.length; i++) {
+                buf.append(beautify(this.cells[i][j]));
+            }
+            buf.append("\n");
+        }
+        return buf.toString();
+    }
+
+    // TODO Temp
+    private static String beautify(Cell cell) {
+        if (cell.getStatus() == CellStatus.FLAGGED) return "F";
+        if (cell.getStatus() == CellStatus.HIDDEN) return "·";
+
+        if (cell.getValue() == 0) return " ";
+        if (cell.getValue() == -1) return "B";
+        else return String.valueOf(cell.getValue());
     }
 }

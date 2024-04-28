@@ -41,7 +41,7 @@ public class MapFinder {
             if (seenMaps.contains(curMap)) continue;
             
             seenMaps.add(curMap);
-            boolean solvable = AutoSolver.isAutoSolvable(curMap);
+            boolean solvable = AutoSolver.isAutoSolvable(curMap, this.clickX, this.clickY);
 
             // Not solvable with x bombs -> not solvable with even more bombs.
             if (solvable) {
