@@ -40,7 +40,7 @@ public class Model implements ModelInterface {
             this.gameStatus = GameStatus.RUNNING;
         }
         
-        Main.VIEW.printMap(this.gameMap);
+        // Main.VIEW.printMap(this.gameMap);
     }
 
     /**
@@ -56,7 +56,7 @@ public class Model implements ModelInterface {
         }
 
         this.gameMap.fillValues();
-        Main.VIEW.printMap(this.gameMap);
+        // Main.VIEW.printMap(this.gameMap);
     }
 
     /**

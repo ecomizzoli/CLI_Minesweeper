@@ -79,7 +79,7 @@
   </dependencies>
   <properties>
     <maven.compiler.target>17</maven.compiler.target>
-    <main.class>Main</main.class>
+    <main.class>Main.Main</main.class>
     <maven.compiler.source>17</maven.compiler.source>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jackson.version>2.15.2</jackson.version>

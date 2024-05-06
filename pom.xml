@@ -17,7 +17,7 @@
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
     <jackson.version>2.15.2</jackson.version>
-    <main.class>Main</main.class>
+    <main.class>Main.Main</main.class>
   </properties>
 
   <dependencies>

@@ -14,11 +14,18 @@ import Model.Custom_DS.Cell;
 public class GridTest {
     
     static Grid g1;
+    static Grid g10;
 
 
     @BeforeAll
     static void prepare() {
-        g1 = new Grid(4, 4);    
+        g1 = new Grid(4, 4);
+
+        Cell cell = new Cell(1, 2);
+        cell.setValue(3);
+        cell.setStatus(CellStatus.VISIBLE);
+        g10 = new Grid(4, 4);
+        g10.set(1, 2, cell);
     }
 
     @Test
@@ -45,6 +52,32 @@ public class GridTest {
         Grid g2 = new Grid(4, 4);
         g2.get(1, 1).setStatus(CellStatus.VISIBLE);
         assertFalse(g1.equals(g2));
+    }
+
+    @Test
+    void valuesConformantWorkOnActuallyEqual() {
+        Grid g2 = new Grid(4, 4);
+        assertTrue(g1.equals(g2));
+    }
+    @Test
+    void valuesConformantWorkWithSameValues() {
+        Cell cell = new Cell(1, 2);
+        cell.setValue(3);
+        cell.setStatus(CellStatus.FLAGGED); // Instead of VISIBLE like in g10
+        Grid g3 = new Grid(4, 4);
+        g3.set(1, 2, cell);
+
+        assertTrue(g10.valuesConformant(g3));
+    }
+    @Test
+    void valuesConformantFailOnDifferentValues() {
+        Cell cell = new Cell(1, 2);
+        cell.setValue(0); // Value different!
+        cell.setStatus(CellStatus.VISIBLE);
+        Grid g3 = new Grid(4, 4);
+        g3.set(1, 2, cell);
+
+        assertFalse(g10.valuesConformant(g3));
     }
 
     @Test

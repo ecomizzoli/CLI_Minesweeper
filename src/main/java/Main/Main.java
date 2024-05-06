@@ -12,9 +12,10 @@ public class Main {
 
     public static void main(String[] args) {
         // Add your part
-        MODEL.initializeMap(4, 4, 1, GameMode.RANDOM);
+        MODEL.initializeMap(7, 7, 8, GameMode.NO_GUESS);
         MODEL.firstTouch(1, 2);
 
-        System.out.println("Done");
+        System.out.println("Done:");
+        System.out.println(MODEL.getGameMap().getGrid());
     }
 }

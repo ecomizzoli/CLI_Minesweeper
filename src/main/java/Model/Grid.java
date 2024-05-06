@@ -92,6 +92,28 @@ public class Grid implements CopyableInterface<Grid> {
         }
         return true;
     }
+    /**
+     * Softer version of equals. Here we only see if the coordinate and the value is equal. Visibility is not important.
+     * @param other Grid
+     * @return
+     */
+    public boolean valuesConformant(Grid other) {
+        Grid that = (Grid) other;
+        if (this.cells.length != that.cells.length) return false;
+        if (this.cells[0].length != that.cells[0].length) return false;
+
+        for (int i = 0; i < this.cells.length; i++) {
+            for (int j = 0; j < this.cells[0].length; j++) {
+                if ( !this.cells[i][j].getX().equals(that.cells[i][j].getX())) return false;
+                if ( this.cells[i][j].getY() != that.cells[i][j].getY()) return false;
+
+                if ( this.cells[i][j].getValue() != 
+                        that.cells[i][j].getValue()) 
+                    return false;
+            }
+        }
+        return true;
+    }
 
     /**
      * @return returns deep copy of the current grid. Thus changes to cells inside the new grid do not affect the original
@@ -126,9 +148,9 @@ public class Grid implements CopyableInterface<Grid> {
     // TODO Temp
     private static String beautify(Cell cell) {
         if (cell.getStatus() == CellStatus.FLAGGED) return "F";
-        if (cell.getStatus() == CellStatus.HIDDEN) return "·";
+        // if (cell.getStatus() == CellStatus.HIDDEN) return "·";
 
-        if (cell.getValue() == 0) return " ";
+        if (cell.getValue() == 0) return "·";
         if (cell.getValue() == -1) return "B";
         else return String.valueOf(cell.getValue());
     }

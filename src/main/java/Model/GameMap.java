@@ -1,10 +1,9 @@
 package Model;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import Enums.CellStatus;
 import Enums.GameMode;
@@ -18,7 +17,7 @@ import Model.Planning.MapFinder;
  */
 public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> {
     private Grid grid;
-    private final int nBombs;
+    private int nBombs;
 
     /**
      * Map is implemented as array of arrays. The external array goes horizontally.
@@ -114,7 +113,7 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
 
     public void findNoGuessMap(int clickX, int clickY) {
         MapFinder finder = new MapFinder(this, clickX, clickY);
-        Grid grid = finder.findSolution(null);
+        Grid grid = finder.findSolution();
         this.grid = grid;
     }
 
@@ -151,7 +150,7 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
     private List<Cell> getCellsFilteringBombs(boolean yes) {
         return this.grid.getFlatListOfCells().stream()
             .filter(x -> yes == (x.getValue() == -1))
-            .toList();
+            .collect(Collectors.toCollection(LinkedList::new)); // collected this way, the list is modifiable
     }
 
     public int countBombs() {
@@ -187,7 +186,7 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
         
         return neighbours.stream()
             .filter(el -> el != null)
-            .toList();
+            .collect(Collectors.toCollection(LinkedList::new));
     }
 
     /**
@@ -256,6 +255,11 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
         }
         return true;
     }
+    public static int countFlags(List<Cell> cells) {
+        return (int) cells.stream()
+                    .filter(x -> x.getStatus() == CellStatus.FLAGGED)
+                    .count();
+    } 
 
     // GETTERS AND SETTERS
 
@@ -267,5 +271,8 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
     }
     public void setGrid(Grid grid) {
         this.grid = grid;
+    }
+    public void setnBombs(int nBombs) {
+        this.nBombs = nBombs;
     }
 }

@@ -24,21 +24,23 @@ public abstract class AutoSolver {
      * @return returns if the map can be solved with the previous assumptions
      */
     public static boolean isAutoSolvable(GameMap inputMap, int clickX, int clickY) {
+        // PREPARE MAP
         GameMap map = inputMap.copy(); // Make copy to avoid collateral changes
 
         map.fillValues();
         map.flood(clickX, clickY);
 
+        // PREPARE CELLS
         Cell initialCell = map.getGrid().get(clickX, clickY);
         if (initialCell == null) return false;
         initialCell.setStatus(CellStatus.VISIBLE);
 
-        int nBombs = map.getnBombs();
         Set<Cell> curCells = getVisibleAndNumberedCells(map);
 
         // Different from "seenCells". Here are cells that have no utility in solving the problem. They might be re-added by expansions of nearby cells.
         Set<Cell> exhaustedCells = new HashSet<>();
         
+        int nBombs = map.getnBombs();
         Cell[] iteratedCells = curCells.toArray(new Cell[0]); // Make copy to avoid concurrentException
         List<Cell> neighbours;
         int nFlags = 0;
@@ -48,7 +50,6 @@ public abstract class AutoSolver {
             for (Cell cell : iteratedCells) {
                 neighbours = map.getNeighbours(cell);
 
-                
                 // Exhausted cells are not considered
                 if (exhaustedCells.contains(cell)) {
                     curCells.remove(cell);
@@ -82,22 +83,25 @@ public abstract class AutoSolver {
                 
                 // 2. #Hidden == Cell value -> flag all hidden neighbours
                 else if (areNeighbouringCellsFlaggable(cell.getValue(), neighbours)) {
-                    flagUncovered(neighbours);
                     
                     curCells.remove(cell);
                     exhaustedCells.add(cell);
                     
-                    nFlags += cell.getValue();
+                    // See how many flags must be added, maybe some flags are already present!!!
+                    int numberOfNewFlags = cell.getValue() - GameMap.countFlags(neighbours);
+                    nFlags += numberOfNewFlags;
+                    flagUncovered(neighbours);
                     madeProgress = true;
                 }
+
+                // System.out.println(map.getGrid());
             }
             
             // All bombs found?
             if (nFlags == nBombs) return true;
             
             // If not all bombs found and no progress done
-            if (!madeProgress)
-            return false;
+            if (!madeProgress) return false;
             
             // Recycle through all cells, and obtain other stuff
             madeProgress = false;
@@ -158,5 +162,4 @@ public abstract class AutoSolver {
             .filter(x -> x.getValue() >= 1)
             .collect(Collectors.toSet());
     }
-
 }
