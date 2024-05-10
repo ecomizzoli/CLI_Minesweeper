@@ -46,4 +46,22 @@ public class View implements ViewInterface {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'printMenu'");
     }
+
+    @Override
+    public void unsolvableErrorAfterClick() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'unsolvableErrorAfterClick'");
+    }
+
+    @Override
+    public void insufficientBombsError() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'insufficientBombsError'");
+    }
+
+    @Override
+    public void inadeguateSizeError() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'inadeguateSizeError'");
+    }
 }

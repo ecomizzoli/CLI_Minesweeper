@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import Enums.GameMode;
-import Exceptions.MapUnsolvableException;
+import Exceptions.MapCreationException;
 import Model.GameMap;
 import Model.Custom_DS.Cell;
 
@@ -20,8 +20,8 @@ public class AutoSolverTest {
     static GameMap m5;
 
     @BeforeAll
-    static void prepare() throws MapUnsolvableException {
-        m1 = new GameMap(4, 4, 0, GameMode.NO_GUESS);
+    static void prepare() throws MapCreationException {
+        m1 = new GameMap(4, 4, 1, GameMode.NO_GUESS);
         m1.findNoGuessMap(1, 1);
 
         /*
@@ -96,7 +96,7 @@ public class AutoSolverTest {
     }
     
     @Test
-    void noBombsTrivial() {
+    void oneBombTrivial() {
         System.out.println("Autosolving: m1");
         assertTrue(AutoSolver.isAutoSolvable(m1, 1, 1));
     }

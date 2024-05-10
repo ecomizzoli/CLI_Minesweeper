@@ -1,5 +1,4 @@
 package Exceptions;
 
-public class MapUnsolvableException extends Exception {
-    
+public class MapUnsolvableException extends MapCreationException {
 }

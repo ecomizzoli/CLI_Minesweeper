@@ -3,6 +3,8 @@ package Model;
 import Enums.GameAction;
 import Enums.GameMode;
 import Enums.GameStatus;
+import Exceptions.InadeguateSizeException;
+import Exceptions.InsufficientBombsException;
 import Exceptions.MapUnsolvableException;
 import Interfaces.ModelInterface;
 import Main.Main;
@@ -33,14 +35,16 @@ public class Model implements ModelInterface {
             this.gameMap = new GameMap(hLength, vLength, nBombs, mode);
         } catch (MapUnsolvableException e) {
             Main.VIEW.unsolvableError();
+        } catch (InsufficientBombsException e) {
+            Main.VIEW.insufficientBombsError();
+        } catch (InadeguateSizeException e) {
+            Main.VIEW.inadeguateSizeError();
         }
         
         // Only if map can be found, the game is now set. Otherwise, make the user change parameters
         if (this.gameMap != null) {
             this.gameStatus = GameStatus.RUNNING;
         }
-        
-        // Main.VIEW.printMap(this.gameMap);
     }
 
     /**
@@ -50,9 +54,17 @@ public class Model implements ModelInterface {
     public void firstTouch(int clickX, int clickY) {
 
         if (this.gameMode == GameMode.NO_GUESS) {
-            this.gameMap.findNoGuessMap(clickX, clickY);
+            try {
+                this.gameMap.findNoGuessMap(clickX, clickY);
+            } catch (MapUnsolvableException e) {
+                // Main.VIEW.unsolvableErrorAfterClick();
+            }
         } else {
-            this.gameMap.placeRandomly(this.gameMode, clickX, clickY);
+            try {
+                this.gameMap.placeRandomly(this.gameMode, clickX, clickY);
+            } catch (MapUnsolvableException e) {
+                Main.VIEW.unsolvableErrorAfterClick();
+            }
         }
 
         this.gameMap.fillValues();

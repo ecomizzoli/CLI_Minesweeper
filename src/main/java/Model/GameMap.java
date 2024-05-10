@@ -8,6 +8,8 @@ import java.util.stream.Collectors;
 import Enums.CellStatus;
 import Enums.GameMode;
 import Exceptions.MapUnsolvableException;
+import Exceptions.InadeguateSizeException;
+import Exceptions.InsufficientBombsException;
 import Interfaces.CopyableInterface;
 import Model.Custom_DS.Cell;
 import Model.Planning.MapFinder;
@@ -22,15 +24,24 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
     /**
      * Map is implemented as array of arrays. The external array goes horizontally.
      * Example: this.cells[3] returns the 4-th column of values inside the map.
-     * @param hLength Number of possible x values
-     * @param vLength Number of possible y values
+     * 
+     * 
+     * @param hLength Horizontal width of the map
+     * @param vLength Vertical width of the map
      * @param nBombs Number of bombs to be put on the map
-     * @throws MapUnsolvableException if there are too many bombs
+     * @throws MapUnsolvableException if there are too many bombs, and there *surely* cannot exist a map.
+     * @throws InsufficientBombsException if the number of bombs is less or equal than zero.
+     * @throws InadeguateSizeException if the map's size is not at least 4x4.
      */
-    public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException {
+    public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException, InsufficientBombsException, InadeguateSizeException {
         
-        boolean densityFine = densityCheck(hLength, vLength, nBombs, mode);
-        if (!densityFine)
+        if (nBombs <= 0)
+            throw new InsufficientBombsException();
+
+        if (tooSmall(hLength, vLength))
+            throw new InadeguateSizeException();
+
+        if (tooDense(hLength, vLength, nBombs, mode))
             throw new MapUnsolvableException();
 
         this.grid = new Grid(hLength, vLength);
@@ -53,37 +64,62 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
     }
 
     /**
-     * 
      * @param hLength of the map
      * @param vLength of the map
      * @param nBombs on the map
      * @param mode the gameMode used
-     * @return false if there's surely no way of having a solvable map with these many bombs
+     * @return true if there's surely no way of having a solvable map with these many bombs.
+     * <li>false if there might be a map. Note, however, that its solvability will still depend on the first touch
      */
-    private boolean densityCheck(int hLength, int vLength, int nBombs, GameMode mode) {
+    private boolean tooDense(int hLength, int vLength, int nBombs, GameMode mode) {
         int totalCells = hLength * vLength;
 
         switch (mode) {
             case RANDOM:
                 // If all cells with bombs -> impossible
                 if (nBombs >= totalCells)
-                    return false;
-                return true;
+                    return true;
+                return false;
 
             case RANDOM_SAFE:
             case NO_GUESS:
-                if (nBombs > totalCells - 9)
-                    return false;
-                return true;
+                if (nBombs > totalCells - 4) // 4 if corner, 6 for side, 9 anywhere else
+                    return true;
+                return false;
 
             default:
                 System.err.println("Default?? " + mode);
-                return true;
+                return false;
         }
     }
+    /**
+     * @param clickX of first touch
+     * @param clickY of first touch
+     * @return false if a map cannot exist, given the current number of bombs and location of the first click.
+     */
+    private boolean tooDenseAfterClick(int clickX, int clickY) {
+        int numOfFirstTouchNeighbours = this.getNeighbours(clickX, clickY).size();
+        return this.nBombs > this.grid.getTotalNumberOfCells() - numOfFirstTouchNeighbours;
+    }
+    /**
+     * 
+     * @param hLength
+     * @param vLength
+     * @return false if the map is not at least 4x4.
+     */
+    private boolean tooSmall(int hLength, int vLength) {
+        if (hLength < 4) return true;
+        if (vLength < 4) return true;
+        return false;
+    }
 
-    public void placeRandomly(GameMode mode, int clickX, int clickY) {
+    public void placeRandomly(GameMode mode, int clickX, int clickY) throws MapUnsolvableException {
         
+        if (tooDenseAfterClick(clickX, clickY))
+            throw new MapUnsolvableException();
+
+        // TODO Implement non-random filling in case of dense map?
+
         Cell[][] cells = this.grid.getCells();
         int hLength = cells.length;
         int vLength = cells[0].length;
@@ -110,10 +146,16 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
             bombsToPlace--;
         }
     }
+    public void findNoGuessMap(int clickX, int clickY) throws MapUnsolvableException {
 
-    public void findNoGuessMap(int clickX, int clickY) {
+        if (this.tooDenseAfterClick(clickX, clickY))
+            throw new MapUnsolvableException();
+
         MapFinder finder = new MapFinder(this, clickX, clickY);
         Grid grid = finder.findSolution();
+
+        if (grid == null)
+            throw new MapUnsolvableException();
         this.grid = grid;
     }
 

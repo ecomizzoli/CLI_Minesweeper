@@ -2,6 +2,7 @@ package Model.Planning;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class DFSFrontier<T> implements Frontier<T> {
 
@@ -13,7 +14,12 @@ public class DFSFrontier<T> implements Frontier<T> {
 
     @Override
     public T poll() {
-        return list.removeLast();
+        try {
+            T el = list.removeLast();
+            return el;
+        } catch (NoSuchElementException e) {
+            return null;
+        }
     }
 
     @Override

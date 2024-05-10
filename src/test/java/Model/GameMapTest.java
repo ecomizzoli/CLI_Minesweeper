@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import Enums.CellStatus;
 import Enums.GameMode;
+import Exceptions.MapCreationException;
 import Exceptions.MapUnsolvableException;
 import Model.Custom_DS.Cell;
 
@@ -21,7 +22,7 @@ public class GameMapTest {
     static GameMap m1;
 
     @BeforeAll
-    static void prepare() throws MapUnsolvableException {
+    static void prepare() throws MapCreationException {
         m1 = new GameMap(4, 4, 3, GameMode.RANDOM_SAFE);
         m1.placeRandomly(GameMode.RANDOM_SAFE, 0, 0);
         m1.fillValues();
@@ -51,7 +52,7 @@ public class GameMapTest {
     void densityCheckRandomSafeFails() {
         assertThrows(MapUnsolvableException.class,
         () -> {
-            GameMap map = new GameMap(4, 4, 8, GameMode.RANDOM_SAFE);
+            GameMap map = new GameMap(4, 4, 14, GameMode.RANDOM_SAFE);
         });
     }
     @Test
@@ -66,7 +67,7 @@ public class GameMapTest {
     }
 
     @Test
-    void compareToTest() throws MapUnsolvableException {
+    void compareToTest() throws MapCreationException {
         GameMap map1 = new GameMap(4, 4, 8, GameMode.RANDOM);
         GameMap map2 = new GameMap(4, 4, 2, GameMode.RANDOM_SAFE);
         map1.placeRandomly(GameMode.RANDOM, 1, 1);
@@ -76,14 +77,14 @@ public class GameMapTest {
     }
 
     @Test
-    void checkRandomPlacingRandom() throws MapUnsolvableException {
+    void checkRandomPlacingRandom() throws MapCreationException {
         GameMap map1 = new GameMap(4, 4, 5, GameMode.RANDOM);
         map1.placeRandomly(GameMode.RANDOM, 1, 1);
 
         assertTrue(map1.countBombs() == 5);
     }
     @Test
-    void checkRandomPlacingRandomSafe() throws MapUnsolvableException {
+    void checkRandomPlacingRandomSafe() throws MapCreationException {
         GameMap map1 = new GameMap(4, 4, 5, GameMode.RANDOM_SAFE);
         map1.placeRandomly(GameMode.RANDOM_SAFE, 1, 1);
 
@@ -92,7 +93,7 @@ public class GameMapTest {
         assertTrue(numberOfBombs == 0);
     }
     @Test
-    void checkNoGuessMap() throws MapUnsolvableException {
+    void checkNoGuessMap() throws MapCreationException {
         GameMap map1 = new GameMap(4, 4, 5, GameMode.NO_GUESS);
         map1.findNoGuessMap(1, 1);
 
@@ -102,7 +103,7 @@ public class GameMapTest {
     }
 
     @Test
-    void checkFillValues() throws MapUnsolvableException {
+    void checkFillValues() throws MapCreationException {
 
         /*
          * Due to the way the creation is done, assume that the x and y axis are inverted: to make it easier to read in the code.
@@ -137,7 +138,7 @@ public class GameMapTest {
     }
 
     @Test
-    void checkGetCellsWithBombs() throws MapUnsolvableException {
+    void checkGetCellsWithBombs() throws MapCreationException {
         List<Cell> cells = m1.getCellsWithBombs();
 
         assertTrue(cells.size() == 3);
@@ -146,7 +147,7 @@ public class GameMapTest {
         }
     }
     @Test
-    void checkGetCellsWithoutBombs() throws MapUnsolvableException {
+    void checkGetCellsWithoutBombs() throws MapCreationException {
         List<Cell> cells = m1.getCellsWithoutBombs();
 
         assertTrue(cells.size() == 13);
@@ -177,40 +178,36 @@ public class GameMapTest {
     }
 
     @Test
-    void checkHasExplodedTrue() throws MapUnsolvableException {
-        GameMap map = new GameMap(1, 2, 1, GameMode.RANDOM);
-        Cell[][] cells = new Cell[][] {
-            new Cell[] {new Cell(0, 0, -1), new Cell(0, 1, 1)}
-        };
-        map.getGrid().setCells(cells);
+    void checkHasExplodedTrue() throws MapCreationException {
+        GameMap map = new GameMap(4, 4, 1, GameMode.RANDOM);
+        map.getGrid().set(1, 1, new Cell(1, 1, -1));
 
-        assertTrue(map.hasExploded(0, 0));
+        assertTrue(map.hasExploded(1, 1));
     }
     @Test
-    void checkHasExplodedFalse() throws MapUnsolvableException {
-        GameMap map = new GameMap(1, 2, 1, GameMode.RANDOM);
-        Cell[][] cells = new Cell[][] {
-            new Cell[] {new Cell(0, 0, -1), new Cell(0, 1, 1)}
-        };
-        map.getGrid().setCells(cells);
+    void checkHasExplodedFalse() throws MapCreationException {
+        GameMap map = new GameMap(4, 4, 1, GameMode.RANDOM);
+        map.getGrid().set(1, 1, new Cell(1, 1, -1));
 
         assertFalse(map.hasExploded(0, 1));
     }
 
     @Test
-    void checkFloodEntireMap() throws MapUnsolvableException {
+    void checkFloodEntireMap() throws MapCreationException {
 
         /*
-         * |B··|          |B1 |
-         * |···|  -->     |11 |
-         * |x··|          |   |
+         * |B···|          |B1  |
+         * |····|  -->     |11  |
+         * |x···|          |    |
+         * |····|          |    |
          */
 
-        GameMap map = new GameMap(3, 3, 1, GameMode.RANDOM);
+        GameMap map = new GameMap(4, 4, 1, GameMode.RANDOM);
         Cell[][] cells = new Cell[][] {
-            new Cell[] {new Cell(0, 0, -1), new Cell(0, 1, 1), new Cell(0, 2, 0)},
-            new Cell[] {new Cell(1, 0, 1), new Cell(1, 1, 1), new Cell(1, 2, 0)},
-            new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, 0), new Cell(2, 2, 0)}
+            new Cell[] {new Cell(0, 0, -1), new Cell(0, 1, 1), new Cell(0, 2, 0), new Cell(0, 3, 0)},
+            new Cell[] {new Cell(1, 0, 1), new Cell(1, 1, 1), new Cell(1, 2, 0), new Cell(1, 3, 0)},
+            new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, 0), new Cell(2, 2, 0), new Cell(2, 3, 0)},
+            new Cell[] {new Cell(3, 0, 0), new Cell(3, 1, 0), new Cell(3, 2, 0), new Cell(3, 3, 0)}
         };
 
         map.getGrid().setCells(cells);
@@ -227,18 +224,19 @@ public class GameMapTest {
             );
     }
     @Test
-    void checkFloodStopped() throws MapUnsolvableException {
+    void checkFloodStopped() throws MapCreationException {
         /*
-         * |·B·|          |·B·|
-         * |···|  -->     |111|
-         * |x··|          |   |
+         * |·BB·|          |·BB·|
+         * |····|  -->     |1221|
+         * |x···|          |    |
          */
 
-        GameMap map = new GameMap(3, 3, 1, GameMode.RANDOM);
+        GameMap map = new GameMap(4, 4, 1, GameMode.RANDOM);
         Cell[][] cells = new Cell[][] {
-            new Cell[] {new Cell(0, 0, 1), new Cell(0, 1, -1), new Cell(0, 2, 1)},
-            new Cell[] {new Cell(1, 0, 1), new Cell(1, 1, 1), new Cell(1, 2, 1)},
-            new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, 0), new Cell(2, 2, 0)}
+            new Cell[] {new Cell(0, 0, 0), new Cell(0, 1, -1), new Cell(0, 2, -1), new Cell(0, 3, 0)},
+            new Cell[] {new Cell(1, 0, 1), new Cell(1, 1, 2), new Cell(1, 2, 2), new Cell(1, 3, 1)},
+            new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, 0), new Cell(2, 2, 0), new Cell(2, 3, 0)},
+            new Cell[] {new Cell(3, 0, 0), new Cell(3, 1, 0), new Cell(3, 2, 0), new Cell(3, 3, 0)}
         };
         
         map.getGrid().setCells(cells);
@@ -247,7 +245,7 @@ public class GameMapTest {
         List<Cell> touchedCells = map.getGrid().getFlatListOfCells();
 
         assertEquals(
-            List.of(map.getGrid().get(0, 0), map.getGrid().get(0, 1), map.getGrid().get(0, 2)), 
+            List.of(map.getGrid().get(0, 0), map.getGrid().get(0, 1), map.getGrid().get(0, 2), map.getGrid().get(0, 3)), 
             touchedCells.stream()
                 .filter(x -> x.getStatus() != CellStatus.VISIBLE)
                 .toList()

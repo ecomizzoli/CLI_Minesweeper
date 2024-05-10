@@ -77,6 +77,10 @@ public class Grid implements CopyableInterface<Grid> {
         this.cells = cells;
     }
 
+    public int getTotalNumberOfCells() {
+        return this.cells[0].length * this.cells.length;
+    }
+
     @Override
     public boolean equals(Object other) {
         if (!(other instanceof Grid)) return false;

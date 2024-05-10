@@ -46,6 +46,8 @@ public class MapFinder {
         while (true) {
             curMap = this.frontier.poll();
 
+            if (curMap == null) break;
+
             // Skip if map already seen
             if (seenMaps.contains(curMap)) continue;
             
@@ -53,6 +55,7 @@ public class MapFinder {
             boolean solvable = AutoSolver.isAutoSolvable(curMap, this.clickX, this.clickY);
 
             // Not solvable with x bombs => not solvable with even more bombs.
+            // (don't expand current map, i.e. branch terminates here)
             if (!solvable) continue;
 
             // If reached required bombs -> return them
@@ -64,6 +67,7 @@ public class MapFinder {
             Collections.shuffle(newMaps, this.seed);
             this.frontier.addAll(newMaps);
         }
+        return null;
     }
 
     private List<GameMap> expandMap(GameMap map) {

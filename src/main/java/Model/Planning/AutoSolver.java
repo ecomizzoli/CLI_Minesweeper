@@ -24,11 +24,7 @@ public abstract class AutoSolver {
      * @return returns if the map can be solved with the previous assumptions
      */
     public static boolean isAutoSolvable(GameMap inputMap, int clickX, int clickY) {
-        // PREPARE MAP
-        GameMap map = inputMap.copy(); // Make copy to avoid collateral changes
-
-        map.fillValues();
-        map.flood(clickX, clickY);
+        GameMap map = prepareMap(inputMap, clickX, clickY);
 
         // PREPARE CELLS
         Cell initialCell = map.getGrid().get(clickX, clickY);
@@ -108,6 +104,16 @@ public abstract class AutoSolver {
             iteratedCells = curCells.toArray(new Cell[0]);
         }
     }
+
+    protected static GameMap prepareMap(GameMap inputMap, int clickX, int clickY) {
+        GameMap map = inputMap.copy(); // Make copy to avoid collateral changes
+
+        map.fillValues();
+        map.flood(clickX, clickY);
+        return map;
+    }
+
+    // EXTRACTORS, BOOLEAN CHECKERS
 
     private static boolean areNeighbouringCellsUncoverable(int value, List<Cell> neighbours) {
         int numOfFlags = (int) neighbours.stream()
