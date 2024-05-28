@@ -36,6 +36,9 @@
             <phase>test</phase>
           </execution>
         </executions>
+        <configuration>
+          <argLine>-Xmx6096m</argLine>
+        </configuration>
       </plugin>
     </plugins>
   </build>

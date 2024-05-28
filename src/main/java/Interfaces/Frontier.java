@@ -1,4 +1,4 @@
-package Model.Planning;
+package Interfaces;
 
 import java.util.List;
 

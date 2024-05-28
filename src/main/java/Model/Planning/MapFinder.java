@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import Model.GameMap;
 import Model.Grid;
@@ -40,8 +41,9 @@ public class MapFinder {
 
     public Grid findSolution() {
 
-        Set<GameMap> seenMaps = new HashSet<>();
+        Set<BombsRecord> seenRecords = new HashSet<>();
         GameMap curMap;
+        int max = 0;
 
         while (true) {
             curMap = this.frontier.poll();
@@ -49,9 +51,12 @@ public class MapFinder {
             if (curMap == null) break;
 
             // Skip if map already seen
-            if (seenMaps.contains(curMap)) continue;
+            BombsRecord record = obtainBombsRecord(curMap);
+            if (seenRecords.contains(record)) continue;
+            seenRecords.add(record);
+
+            max = Math.max(max, seenRecords.size());
             
-            seenMaps.add(curMap);
             boolean solvable = AutoSolver.isAutoSolvable(curMap, this.clickX, this.clickY);
 
             // Not solvable with x bombs => not solvable with even more bombs.
@@ -59,8 +64,10 @@ public class MapFinder {
             if (!solvable) continue;
 
             // If reached required bombs -> return them
-            if (curMap.countBombs() == this.targetBombs)
+            if (curMap.countBombs() == this.targetBombs) {
+                System.out.println("DEBUG - Amount of distinct bombs records: " + max);
                 return curMap.getGrid();
+            }
 
             // Otherwise expand, and shuffle
             List<GameMap> newMaps = expandMap(curMap);
@@ -87,5 +94,14 @@ public class MapFinder {
             newMaps.add(newMap);
         }
         return newMaps;
+    }
+
+    private static BombsRecord obtainBombsRecord(GameMap curMap) {
+        List<Cell> cellsWithBombs = curMap.getCellsWithBombs();
+        Set<CellRecord> cellRecords = cellsWithBombs.stream()
+                                                    .map(x -> new CellRecord(x.getX().getInteger(), x.getY()))
+                                                    .collect(Collectors.toSet());
+
+        return new BombsRecord(cellRecords);
     }
 }

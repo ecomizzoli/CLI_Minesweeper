@@ -4,6 +4,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import Interfaces.Frontier;
+
 public class DFSFrontier<T> implements Frontier<T> {
 
     private LinkedList<T> list;
