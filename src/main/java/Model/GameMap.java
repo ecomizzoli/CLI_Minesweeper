@@ -146,6 +146,12 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
             bombsToPlace--;
         }
     }
+    /**
+     * Finds and sets the cells of the map to solve a no-guess map, depending on the first click of the user.
+     * @param clickX of the first click
+     * @param clickY of the first click
+     * @throws MapUnsolvableException in no map was found
+     */
     public void findNoGuessMap(int clickX, int clickY) throws MapUnsolvableException {
 
         if (this.tooDenseAfterClick(clickX, clickY))
@@ -195,15 +201,26 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
             .collect(Collectors.toCollection(LinkedList::new)); // collected this way, the list is modifiable
     }
 
+    /**
+     * @return number of bombs present in the map
+     */
     public int countBombs() {
         return countBombs(this.getCellsWithBombs());
     }
+    /**
+     * @param listOfCells in which to search for bombs
+     * @return the number of bombs present in the given list
+     */
     public static int countBombs(List<Cell> listOfCells) {
         return (int) listOfCells.stream()
                 .filter(x -> x.getValue() == -1)
                 .count();
     }
 
+    /**
+     * @param cell
+     * @return the neighbours to the sides of the cell (8 for most cells, 5 for side cells, 3 for corner cells)
+     */
     public List<Cell> getNeighbours(Cell cell) {
         return getNeighbours(cell.getX().getInteger(), cell.getY());
     }

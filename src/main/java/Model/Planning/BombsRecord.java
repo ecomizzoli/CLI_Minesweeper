@@ -2,6 +2,9 @@ package Model.Planning;
 
 import java.util.Set;
 
+/**
+ * Record indicating only the positions of where the bombs are located.
+ */
 public record BombsRecord(Set<CellRecord> cells) {
 
     @Override

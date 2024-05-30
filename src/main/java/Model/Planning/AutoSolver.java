@@ -17,8 +17,8 @@ public abstract class AutoSolver {
     /**
      * Given a map, this function returns true if the map can be solved from the given coordinates by applying two rules:
      *  <ol>
-     *      <li>If the number of nearby flags is equal to the value of the cell -> all other uncovered cells can be uncovered</li>
-            <li>If the number of hidden cells is equal to the value of the cell -> all uncovered cells can be flagged</li>
+     *      <li>If the number of nearby flags is equal to the value of the cell -> all other covered cells can be uncovered</li>
+            <li>If the number of hidden cells is equal to the value of the cell -> all covered cells can be flagged</li>
         </ol>
      * @param inputMap Map with at least the bombs.
      * @return returns if the map can be solved with the previous assumptions

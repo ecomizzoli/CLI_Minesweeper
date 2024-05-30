@@ -24,7 +24,7 @@ public class MapFinderTest {
         
         MapFinder finder = new MapFinder(m4x4Dense, 2, 1);
         Grid foundGrid = finder.findSolution();
-        assertTrue(foundGrid.valuesConformant(get4x4Solution()));
+        assertTrue(foundGrid.softEquals(get4x4Solution()));
     }
     @Test
     void returnsASolution1() throws MapCreationException {
@@ -48,7 +48,7 @@ public class MapFinderTest {
         MapFinder finder = new MapFinder(map, 2, 2, 512);
         Grid grid = finder.findSolution();
 
-        assertTrue(grid.valuesConformant(getSolutionWithPresetRandom()));
+        assertTrue(grid.softEquals(getSolutionWithPresetRandom()));
     }
     // @Test
     // @Timeout(value = 20, unit = TimeUnit.SECONDS, threadMode = SEPARATE_THREAD)

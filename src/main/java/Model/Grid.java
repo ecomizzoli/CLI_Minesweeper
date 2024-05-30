@@ -101,7 +101,7 @@ public class Grid implements CopyableInterface<Grid> {
      * @param other Grid
      * @return
      */
-    public boolean valuesConformant(Grid other) {
+    public boolean softEquals(Grid other) {
         Grid that = (Grid) other;
         if (this.cells.length != that.cells.length) return false;
         if (this.cells[0].length != that.cells[0].length) return false;
@@ -149,7 +149,7 @@ public class Grid implements CopyableInterface<Grid> {
         return buf.toString();
     }
 
-    // TODO Temp
+    // TODO DEBUG
     private static String beautify(Cell cell) {
         if (cell.getStatus() == CellStatus.FLAGGED) return "F";
         // if (cell.getStatus() == CellStatus.HIDDEN) return "·";

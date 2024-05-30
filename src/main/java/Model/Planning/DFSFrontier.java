@@ -6,6 +6,10 @@ import java.util.NoSuchElementException;
 
 import Interfaces.Frontier;
 
+/**
+ * Frontier implemented using depth-first search.
+ * This frontier acts as a stack, thus LIFO.
+ */
 public class DFSFrontier<T> implements Frontier<T> {
 
     private LinkedList<T> list;

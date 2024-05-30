@@ -35,7 +35,7 @@ public class MapFinder {
 
         this.initialMap = map.copy();
         this.targetBombs = map.getnBombs(); // We want to reach this many bombs
-        this.initialMap.setnBombs(0); // We start from 1 bomb, and grow up
+        this.initialMap.setnBombs(0); // We start from 0 bombs, and grow up
         frontier.add(this.initialMap);
     }
 
@@ -43,29 +43,26 @@ public class MapFinder {
 
         Set<BombsRecord> seenRecords = new HashSet<>();
         GameMap curMap;
-        int max = 0;
 
         while (true) {
             curMap = this.frontier.poll();
 
-            if (curMap == null) break;
+            if (curMap == null) break;  // No more maps
 
             // Skip if map already seen
             BombsRecord record = obtainBombsRecord(curMap);
             if (seenRecords.contains(record)) continue;
             seenRecords.add(record);
 
-            max = Math.max(max, seenRecords.size());
-            
             boolean solvable = AutoSolver.isAutoSolvable(curMap, this.clickX, this.clickY);
 
             // Not solvable with x bombs => not solvable with even more bombs.
             // (don't expand current map, i.e. branch terminates here)
             if (!solvable) continue;
 
-            // If reached required bombs -> return them
+            // If reached required bombs -> return grid
             if (curMap.countBombs() == this.targetBombs) {
-                System.out.println("DEBUG - Amount of distinct bombs records: " + max);
+                System.out.println("DEBUG - Amount of distinct bombs records: " + seenRecords.size());
                 return curMap.getGrid();
             }
 
@@ -77,6 +74,12 @@ public class MapFinder {
         return null;
     }
 
+    /**
+     * Given the map as input, it generates n new maps, where n is the number of cells without a bomb and not in the 3x3 of the first click.
+     * Every generated map has the same bombs as the original map plus one bomb in one of those cells. The generated maps are different one from the other.
+     * @param map from which to start
+     * @return a list of expanded maps
+     */
     private List<GameMap> expandMap(GameMap map) {
         List<Cell> allEmptyCells = map.getCellsWithoutBombs();
         // Don't add near the first click
@@ -96,6 +99,11 @@ public class MapFinder {
         return newMaps;
     }
 
+    /**
+     * Generated a record of bombs present in the map given as input.
+     * @param curMap
+     * @return a BombsRecord object
+     */
     private static BombsRecord obtainBombsRecord(GameMap curMap) {
         List<Cell> cellsWithBombs = curMap.getCellsWithBombs();
         Set<CellRecord> cellRecords = cellsWithBombs.stream()

@@ -67,7 +67,7 @@ public class GridTest {
         Grid g3 = new Grid(4, 4);
         g3.set(1, 2, cell);
 
-        assertTrue(g10.valuesConformant(g3));
+        assertTrue(g10.softEquals(g3));
     }
     @Test
     void valuesConformantFailOnDifferentValues() {
@@ -77,7 +77,7 @@ public class GridTest {
         Grid g3 = new Grid(4, 4);
         g3.set(1, 2, cell);
 
-        assertFalse(g10.valuesConformant(g3));
+        assertFalse(g10.softEquals(g3));
     }
 
     @Test

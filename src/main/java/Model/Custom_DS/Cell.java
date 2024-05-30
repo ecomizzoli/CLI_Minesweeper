@@ -14,6 +14,7 @@ public class Cell implements CellInterface, CopyableInterface<Cell> {
     public Cell(int x, int y) {
         this(x, y, 0);
     }
+    
     public Cell(int x, int y, int value) {
         this.x = new CharedInt(x);
         this.y = y;
@@ -48,6 +49,8 @@ public class Cell implements CellInterface, CopyableInterface<Cell> {
     public String toString() {
         return "(" + this.x.getString() + ", " + this.y + ")";
     }
+
+    // GETTERS AND SETTERS
 
     @Override
     public CharedInt getX() {
