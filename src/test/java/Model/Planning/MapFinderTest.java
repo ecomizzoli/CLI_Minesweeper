@@ -41,7 +41,7 @@ public class MapFinderTest {
         assertNotNull(finder.findSolution());
     }
     @Test
-    void returnsSameSolutionIfGivenASeed() throws MapCreationException {
+    void returnsSameSolutionIfGivenSameSeed() throws MapCreationException {
         // Put few bombs, so that final maps can be numerous
         GameMap map = new GameMap(5, 5, 3, GameMode.NO_GUESS);
 
@@ -50,27 +50,26 @@ public class MapFinderTest {
 
         assertTrue(grid.softEquals(getSolutionWithPresetRandom()));
     }
-    // @Test
-    // @Timeout(value = 20, unit = TimeUnit.SECONDS, threadMode = SEPARATE_THREAD)
-    // void failsOnTooDenseMap() {
+    @Test
+    @Timeout(value = 20, unit = TimeUnit.SECONDS, threadMode = SEPARATE_THREAD)
+    void failsOnTooDenseMap() {
+        /*
+         * 
+         * x·BB
+         * ··BB
+         * BBBB
+         * BBBB
+         */
 
-    //     /*
-    //      *  BBBBBB
-    //      *  B···BB
-    //      *  B·x·BB
-    //      *  B···BB
-    //      *  BBBBBB
-    //      */
+        GameMap map = null;
+        try {
+            map = new GameMap(4, 4, 12, GameMode.NO_GUESS);
+        } catch (MapCreationException e) {}
 
-    //     GameMap map = null;
-    //     try {
-    //         map = new GameMap(6, 5, 21, GameMode.NO_GUESS);
-    //     } catch (MapCreationException e) {}
-
-    //     MapFinder finder = new MapFinder(map, 2, 2);
-    //     Grid grid = finder.findSolution();
-    //     assertNull(grid);
-    // }
+        MapFinder finder = new MapFinder(map, 0, 0, 1);
+        Grid grid = finder.findSolution();
+        assertNull(grid);
+    }
 
 
     // ---------------------------------------------------------------
@@ -101,11 +100,11 @@ public class MapFinderTest {
 
     private Grid getSolutionWithPresetRandom() {
         Cell[][] cells = new Cell[][] {
-            new Cell[] {new Cell(0, 0, -1), new Cell(0, 1, 0), new Cell(0, 2, 0), new Cell(0, 3, 0), new Cell(0, 4, -1)},
-            new Cell[] {new Cell(1, 0, 0), new Cell(1, 1, 0), new Cell(1, 2, 0), new Cell(1, 3, 0), new Cell(1, 4, 0)},
-            new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, 0), new Cell(2, 2, 0), new Cell(2, 3, 0), new Cell(2, 4, 0)},
+            new Cell[] {new Cell(0, 0, 0), new Cell(0, 1, 0), new Cell(0, 2, 0), new Cell(0, 3, 0), new Cell(0, 4, 0)},
+            new Cell[] {new Cell(1, 0, -1), new Cell(1, 1, 0), new Cell(1, 2, 0), new Cell(1, 3, 0), new Cell(1, 4, -1)},
+            new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, 0), new Cell(2, 2, 0), new Cell(2, 3, 0), new Cell(2, 4, -1)},
             new Cell[] {new Cell(3, 0, 0), new Cell(3, 1, 0), new Cell(3, 2, 0), new Cell(3, 3, 0), new Cell(3, 4, 0)},
-            new Cell[] {new Cell(4, 0,-1), new Cell(4, 1, 0), new Cell(4, 2, 0), new Cell(4, 3, 0), new Cell(4, 4, 0)},
+            new Cell[] {new Cell(4, 0,0), new Cell(4, 1, 0), new Cell(4, 2, 0), new Cell(4, 3, 0), new Cell(4, 4, 0)},
         };
 
         Grid grid = new Grid(5, 5);

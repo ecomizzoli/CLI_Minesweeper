@@ -30,7 +30,7 @@ public class BombsRecordTest {
         br1 = new BombsRecord(cells1);
 
         Set<CellRecord> cells2 = new HashSet<>();
-        cells2.addAll(List.of(arrayCells[0], arrayCells[2], arrayCells[1]));
+        cells2.addAll(List.of(arrayCells[0], arrayCells[2], new CellRecord(1, 1)));
         br2 = new BombsRecord(cells2);
 
         Set<CellRecord> cells3 = new HashSet<>();

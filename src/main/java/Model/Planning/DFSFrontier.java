@@ -47,4 +47,8 @@ public class DFSFrontier<T> implements Frontier<T> {
     public void add(T node) {
         list.add(node);
     }
+
+    public int size() {
+        return list.size();
+    }
 }
