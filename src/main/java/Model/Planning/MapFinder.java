@@ -62,17 +62,17 @@ public class MapFinder {
             );
             return curMap.getGrid();
         }
-        
+
         // RECURSIVE CASE - EXPAND CURRENT MAP
         return handleMapExpansion(seenRecords, curMap);
     }
     private Grid handleMapExpansion(Set<BombsRecord> seenRecords, GameMap baseMap) {
-        List<Cell> allEmptyCells = baseMap.getCellsWithoutBombs();
-        // Don't add near the first click
-        List<Cell> neighbours = baseMap.getNeighbours(this.clickX, this.clickY);
-        Cell clickedCell = baseMap.getGrid().get(this.clickX, this.clickY);
-        allEmptyCells.removeAll(neighbours);
-        allEmptyCells.remove(clickedCell);
+
+        // MEMORY GUARD - ASSUME NO MAP EXISTS IF FINDING A MAP IS TOO MEMORY-EXPENSIVE.
+        if (seenRecords.size() > 1500)
+            return null;
+
+        List<Cell> allEmptyCells = prepareCells(baseMap);
 
         // Shuffle to ensure randomization of the maps
         Collections.shuffle(allEmptyCells, this.seed);
@@ -90,6 +90,16 @@ public class MapFinder {
             if (result != null) return result;
         }
         return null;
+    }
+    private List<Cell> prepareCells(GameMap map) {
+        List<Cell> allEmptyCells = map.getCellsWithoutBombs();
+        // Don't add near the first click
+        List<Cell> neighbours = map.getNeighbours(this.clickX, this.clickY);
+        Cell clickedCell = map.getGrid().get(this.clickX, this.clickY);
+        allEmptyCells.removeAll(neighbours);
+        allEmptyCells.remove(clickedCell);
+
+        return allEmptyCells;
     }
 
     // OLD

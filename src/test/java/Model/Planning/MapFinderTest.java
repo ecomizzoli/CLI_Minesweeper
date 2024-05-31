@@ -70,6 +70,22 @@ public class MapFinderTest {
         Grid grid = finder.findSolution();
         assertNull(grid);
     }
+    @Test
+    @Timeout(value = 20, unit = TimeUnit.SECONDS, threadMode = SEPARATE_THREAD)
+    void checkMemoryGuardForBiggerMaps() {
+        /*
+         * 
+         */
+
+        GameMap map = null;
+        try {
+            map = new GameMap(6, 5, 21, GameMode.NO_GUESS);
+        } catch (MapCreationException e) {}
+
+        MapFinder finder = new MapFinder(map, 2, 2, 1);
+        Grid grid = finder.findSolution();
+        assertNull(grid);
+    }
 
 
     // ---------------------------------------------------------------

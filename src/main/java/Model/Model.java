@@ -57,7 +57,7 @@ public class Model implements ModelInterface {
             try {
                 this.gameMap.findNoGuessMap(clickX, clickY);
             } catch (MapUnsolvableException e) {
-                // Main.VIEW.unsolvableErrorAfterClick();
+                Main.VIEW.unsolvableErrorAfterClick();
             }
         } else {
             try {
@@ -68,7 +68,7 @@ public class Model implements ModelInterface {
         }
 
         this.gameMap.fillValues();
-        // Main.VIEW.printMap(this.gameMap);
+        Main.VIEW.printMap(this.gameMap);
     }
 
     /**

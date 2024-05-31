@@ -11,7 +11,7 @@ public class Main {
     public static final View VIEW = new View();
 
     public static void main(String[] args) {
-        MODEL.initializeMap(30, 16, 120, GameMode.NO_GUESS); //ok
+        MODEL.initializeMap(30, 16, 180, GameMode.NO_GUESS); //ok
         // MODEL.initializeMap(30, 16, 80, GameMode.NO_GUESS); //heap dies
         MODEL.firstTouch(1, 2);
 
