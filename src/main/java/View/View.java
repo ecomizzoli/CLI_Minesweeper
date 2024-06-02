@@ -1,14 +1,121 @@
 package View;
 
+import Enums.CellStatus;
 import Interfaces.ViewInterface;
+import Model.Custom_DS.Cell;
 import Model.GameMap;
+import Model.Grid;
+
+import javax.swing.plaf.synth.SynthOptionPaneUI;
 
 public class View implements ViewInterface {
 
     @Override
     public void printMap(GameMap map) {
+        Grid grid = map.getGrid();
+        Cell[][] cells = grid.getCells();
+        for (int i = 0; i < cells.length; i++) {
+            printRow(cells[i]);
+        }
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'printMap'");
+        // throw new UnsupportedOperationException("Unimplemented method 'printMap'");
+    }
+
+    private void printRow(Cell[] row) {
+        if (row[0].getX().getInteger() == 0) {
+            // uppermost row
+
+
+            // TODO: Exchange x and y coordinates
+
+            // TODO: Include menu
+
+            System.out.printf("       %s   ", row[0].getY());
+            for (int i = 1; i < row.length; i++) {
+                if (row[i].getY() >= 10) {
+                    System.out.printf("   %s  ", row[i].getY());
+                } else {
+                    System.out.printf("   %s   ", row[i].getY());
+                }
+            }
+            System.out.println();
+            System.out.print("    -------");
+            for (int i = 0; i < row.length - 1 ; i++) {
+                System.out.print("-------");
+            }
+            System.out.println();
+            if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
+                if (row[0].getX().getString().length() == 1) {
+                    System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                } else {
+                    System.out.printf("%s  -  %s  -", row[0].getX().getString(), row[0].getValue());
+                }
+            }
+            else {
+                if (row[0].getX().getString().length() == 1) {
+                    System.out.printf("%s   -     -", row[0].getX().getString());
+                } else {
+                    System.out.printf("%s  -     -", row[0].getX().getString());
+                }
+            }
+            for (int i = 1; i < row.length; i++) {
+                if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
+                    System.out.printf("-  %s  -", row[i].getValue());
+                } else {
+                    System.out.print("-     -");
+                }
+            }
+            System.out.println();
+            System.out.print("    -------");
+            for (int i = 0; i < row.length - 1; i++) {
+                System.out.print("-------");
+            }
+        } else {
+            System.out.println();
+            if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
+                System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+            }
+            else {
+                if (row[0].getX().getString().length() == 1) {
+                    System.out.printf("%s   -     -", row[0].getX().getString());
+                } else {
+                    System.out.printf("%s  -     -", row[0].getX().getString());
+                }
+            }
+            for (int i = 1; i < row.length; i++) {
+                if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
+                    System.out.printf("-  %s  -", row[i].getValue());
+                } else {
+                    System.out.print("-     -");
+                }
+            }
+            System.out.println();
+            System.out.print("    -------");
+            for (int i = 0; i < row.length - 1; i++) {
+                System.out.print("-------");
+            }
+        }
+//        if (cell.getY() == 0 && cell.getX().getInteger() == 0) {
+//            // Upper leftmost cell
+//            for (int i = 0; i < cell; i++) {
+//
+//            }
+//            System.out.printf("     %s  \n", cell.getY());
+//            System.out.print("   -----\n");
+//            System.out.printf("%s  - %s -\n", cell.getX().getString(), cell.getValue());
+//            System.out.print("   -----");
+//        } else if (cell.getY() == 0) {
+//            // leftmost column
+//            System.out.print("   -----\n");
+//            System.out.printf("%s  - %s -\n", cell.getX().getString(), cell.getValue());
+//            System.out.print("   -----");
+//        } else if (cell.getX().getInteger() == 0){
+//            // upper row
+//            System.out.printf("  %s  \n", cell.getY());
+//            System.out.print("-----\n");
+//            System.out.printf("- %s -\n", cell.getValue());
+//            System.out.print("-----");
+//        }
     }
 
     @Override
