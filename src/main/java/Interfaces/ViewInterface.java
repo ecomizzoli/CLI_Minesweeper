@@ -17,4 +17,5 @@ public interface ViewInterface {
     public void isLoading();
     public void printError(String message);
     public void printMenu();
+    public void printTutorial();
 }

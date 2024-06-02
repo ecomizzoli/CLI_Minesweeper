@@ -150,8 +150,24 @@ public class View implements ViewInterface {
 
     @Override
     public void printMenu() {
+        System.out.println("Welcome to the Minesweeper Game!");
+        System.out.println();
+        System.out.println("Please choose the desired option by typing the corresponding number (press 'q' to quit the game) : ");
+        System.out.println();
+        System.out.println("1: Play on an 8x8 cells map with 12 bombs");
+        System.out.println("2: Play on a 16x16 cells map with 48 bombs");
+        System.out.println("3: Play on a custom map (you choose the size and the number of bombs)");
+        System.out.println("4: Play on a map in JSON format");
+        System.out.println("5: Tutorial");
+        System.out.println();
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'printMenu'");
+        // throw new UnsupportedOperationException("Unimplemented method 'printMenu'");
+    }
+
+    @Override
+    public void printTutorial() {
+        // TODO: Add tutorial
+        System.out.println("Tutorial");
     }
 
     @Override
