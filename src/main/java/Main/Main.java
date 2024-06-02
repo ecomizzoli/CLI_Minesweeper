@@ -31,6 +31,7 @@ public class Main {
         do {
             Scanner scan = new Scanner(System.in);
             String option = scan.next();
+            String command;
 
             invalidInput = false;
 
@@ -40,13 +41,25 @@ public class Main {
                     System.out.println("You chose option 1.\n");
                     MODEL.initializeMap(8, 8, 12, GameMode.NO_GUESS);
                     VIEW.printMap(MODEL.getGameMap());
-                    break;
+                    System.out.println();
+                    System.out.println();
+                    System.out.println("Please enter a command (press 'help' for assistance) : ");
+                    while (true) {
+                        command = scan.next();
+                        CONTROLLER.parseInput(command);
+                    }
                 case "2":
                     // TODO: Implement option 2
                     System.out.println("You chose option 2.\n");
                     MODEL.initializeMap(16, 16, 48, GameMode.NO_GUESS);
                     VIEW.printMap(MODEL.getGameMap());
-                    break;
+                    System.out.println();
+                    System.out.println();
+                    System.out.println("Please enter a command (press 'help' for assistance): ");
+                    while (true) {
+                        command = scan.next();
+                        CONTROLLER.parseInput(command);
+                    }
                 case "3":
                     // TODO: Implement option 3
                     System.out.println("You chose option 3.\n");
@@ -58,15 +71,25 @@ public class Main {
                     int nBombs = scan.nextInt();
                     MODEL.initializeMap(vLength, hLength, nBombs, GameMode.NO_GUESS);
                     VIEW.printMap(MODEL.getGameMap());
-                    break;
+                    System.out.println();
+                    System.out.println();
+                    System.out.println("Please enter a command (press 'help' for assistance) : ");
+                    while (true) {
+                        command = scan.next();
+                        CONTROLLER.parseInput(command);
+                    }
                 case "4":
                     // TODO: Implement option 4
                     System.out.println("You chose option 4.\n");
-                    break;
+                    while (true) {
+                        command = scan.next();
+                        CONTROLLER.parseInput(command);
+                    }
                 case "5":
                     VIEW.printTutorial();
                     break;
-                case "q":
+                case "quit":
+                    System.out.println("Thank you for playing Minesweeper!");
                     System.exit(0);
                 default:
                     System.out.println("You entered an invalid option. Please type the desired option again:");

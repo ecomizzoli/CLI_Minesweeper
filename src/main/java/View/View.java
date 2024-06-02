@@ -120,39 +120,44 @@ public class View implements ViewInterface {
 
     @Override
     public void unsolvableError() {
+        System.out.println("An unsolvable error has occurred. Please restart the game.");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'unsolvableError'");
+        // throw new UnsupportedOperationException("Unimplemented method 'unsolvableError'");
     }
 
     @Override
     public void youWon() {
+        System.out.println("Congratulations! You won the game!");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'youWon'");
+        //throw new UnsupportedOperationException("Unimplemented method 'youWon'");
     }
 
     @Override
     public void youDied() {
+        System.out.println("You died!");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'youDied'");
+        //throw new UnsupportedOperationException("Unimplemented method 'youDied'");
     }
 
     @Override
     public void isLoading() {
+        System.out.println("Please wait while the game is loading!");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isLoading'");
+        //throw new UnsupportedOperationException("Unimplemented method 'isLoading'");
     }
 
     @Override
     public void printError(String message) {
+        System.out.println("Something went wrong! The following error occurred: " + message);
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'printError'");
+        //throw new UnsupportedOperationException("Unimplemented method 'printError'");
     }
 
     @Override
     public void printMenu() {
         System.out.println("Welcome to the Minesweeper Game!");
         System.out.println();
-        System.out.println("Please choose the desired option by typing the corresponding number (press 'q' to quit the game) : ");
+        System.out.println("Please choose the desired option by typing the corresponding number (press 'quit' to quit the game): ");
         System.out.println();
         System.out.println("1: Play on an 8x8 cells map with 12 bombs");
         System.out.println("2: Play on a 16x16 cells map with 48 bombs");
@@ -172,19 +177,22 @@ public class View implements ViewInterface {
 
     @Override
     public void unsolvableErrorAfterClick() {
+        System.out.println("The map has become unsolvable after your last move. Neither of the player wins.");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'unsolvableErrorAfterClick'");
+        // throw new UnsupportedOperationException("Unimplemented method 'unsolvableErrorAfterClick'");
     }
 
     @Override
     public void insufficientBombsError() {
+        System.out.println("The number of bombs you entered is not sufficient. Please try again with a higher number of bombs.");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'insufficientBombsError'");
+        //throw new UnsupportedOperationException("Unimplemented method 'insufficientBombsError'");
     }
 
     @Override
     public void inadeguateSizeError() {
+        System.out.println("The map you tried to create is of an inadeguate size. Please try again with a different size.");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'inadeguateSizeError'");
+        //throw new UnsupportedOperationException("Unimplemented method 'inadeguateSizeError'");
     }
 }
