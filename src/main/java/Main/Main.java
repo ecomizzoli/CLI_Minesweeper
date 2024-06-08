@@ -11,18 +11,18 @@ import View.View;
 import java.util.Scanner;
 
 public class Main {
-    
-    public static final Controller CONTROLLER = new Controller();
+
     public static final Model MODEL = new Model();
     public static final View VIEW = new View();
+    public static final Controller CONTROLLER = new Controller(VIEW, MODEL);
 
     public static void main(String[] args) throws InadeguateSizeException, InsufficientBombsException, MapUnsolvableException {
-        MODEL.initializeMap(30, 16, 120, GameMode.NO_GUESS); //ok
+        //MODEL.initializeMap(30, 16, 120, GameMode.NO_GUESS); //ok
         // MODEL.initializeMap(30, 16, 80, GameMode.NO_GUESS); //heap dies
-        MODEL.firstTouch(1, 2);
+        // MODEL.firstTouch(1, 2);
 
-        System.out.println("Done:");
-        System.out.println(MODEL.getGameMap().getGrid());
+        // System.out.println("Done:");
+        // System.out.println(MODEL.getGameMap().getGrid());
 
         VIEW.printMenu();
 
@@ -43,9 +43,9 @@ public class Main {
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
-                    System.out.println("Please enter a command (press 'help' for assistance) : ");
                     while (true) {
-                        command = scan.next();
+                        System.out.println("Please enter a command (press 'help' for assistance) : ");
+                        command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
                 case "2":
@@ -55,9 +55,9 @@ public class Main {
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
-                    System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
-                        command = scan.next();
+                        System.out.println("Please enter a command (press 'help' for assistance): ");
+                        command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
                 case "3":
@@ -73,16 +73,17 @@ public class Main {
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
-                    System.out.println("Please enter a command (press 'help' for assistance) : ");
                     while (true) {
-                        command = scan.next();
+                        System.out.println("Please enter a command (press 'help' for assistance): ");
+                        command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
                 case "4":
                     // TODO: Implement option 4
                     System.out.println("You chose option 4.\n");
                     while (true) {
-                        command = scan.next();
+                        System.out.println("Please enter a command (press 'help' for assistance): ");
+                        command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
                 case "5":
