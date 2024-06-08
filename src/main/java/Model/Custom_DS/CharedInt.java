@@ -40,7 +40,7 @@ public class CharedInt implements CharedIntInterface {
         char character = 'A';
 
         for (int i = 0; i < ALPHABET_LENGTH; i++) {
-            alphabetMap.put(character, i);
+            alphabetMap.put(character, i - 1);
             character++;
         }
 

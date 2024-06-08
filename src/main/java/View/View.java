@@ -46,9 +46,17 @@ public class View implements ViewInterface {
             System.out.println();
             if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
                 if (row[0].getX().getString().length() == 1) {
-                    System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.printf("%s   -  F  -", row[0].getX().getString());
+                    } else {
+                        System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    }
                 } else {
-                    System.out.printf("%s  -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.printf("%s  -  F  -", row[0].getX().getString());
+                    } else {
+                        System.out.printf("%s  -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    }
                 }
             }
             else {
@@ -60,7 +68,11 @@ public class View implements ViewInterface {
             }
             for (int i = 1; i < row.length; i++) {
                 if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
-                    System.out.printf("-  %s  -", row[i].getValue());
+                    if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.print("-  F  -");
+                    } else {
+                        System.out.printf("-  %s  -", row[i].getValue());
+                    }
                 } else {
                     System.out.print("-     -");
                 }
@@ -73,7 +85,11 @@ public class View implements ViewInterface {
         } else {
             System.out.println();
             if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
-                System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
+                    System.out.printf("%s   -  F  -", row[0].getX().getString());
+                } else {
+                    System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                }
             }
             else {
                 if (row[0].getX().getString().length() == 1) {
@@ -84,7 +100,11 @@ public class View implements ViewInterface {
             }
             for (int i = 1; i < row.length; i++) {
                 if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
-                    System.out.printf("-  %s  -", row[i].getValue());
+                    if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.print("-  F  -");
+                    } else {
+                        System.out.printf("-  %s  -", row[i].getValue());
+                    }
                 } else {
                     System.out.print("-     -");
                 }

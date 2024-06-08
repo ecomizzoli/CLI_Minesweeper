@@ -43,8 +43,8 @@ public class Main {
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
+                    System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
-                        System.out.println("Please enter a command (press 'help' for assistance) : ");
                         command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
@@ -55,8 +55,8 @@ public class Main {
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
+                    System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
-                        System.out.println("Please enter a command (press 'help' for assistance): ");
                         command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
@@ -73,16 +73,16 @@ public class Main {
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
+                    System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
-                        System.out.println("Please enter a command (press 'help' for assistance): ");
                         command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }
                 case "4":
                     // TODO: Implement option 4
                     System.out.println("You chose option 4.\n");
+                    System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
-                        System.out.println("Please enter a command (press 'help' for assistance): ");
                         command = scan.nextLine();
                         CONTROLLER.parseInput(command);
                     }

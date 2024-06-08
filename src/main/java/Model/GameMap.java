@@ -297,22 +297,22 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
     public boolean setFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)
-            return false;
+            return true;
 
         if (cell.getStatus() == CellStatus.HIDDEN) {
             cell.setStatus(CellStatus.FLAGGED);
         }
-        return true;
+        return false;
     }
     public boolean unsetFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)
-            return false;
+            return true;
 
         if (cell.getStatus() == CellStatus.FLAGGED) {
             cell.setStatus(CellStatus.HIDDEN);
         }
-        return true;
+        return false;
     }
     public static int countFlags(List<Cell> cells) {
         return (int) cells.stream()
