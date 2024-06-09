@@ -47,13 +47,17 @@ public class View implements ViewInterface {
             if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
                 if (row[0].getX().getString().length() == 1) {
                     if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
-                        System.out.printf("%s   -  F  -", row[0].getX().getString());
+                        System.out.printf("%s   -  \uD83D\uDEA9 -", row[0].getX().getString());
+                    } else if (row[0].getStatus().equals(CellStatus.MINED)) {
+                        System.out.printf("%s   -  \uD83D\uDCA3 -", row[0].getX().getString());
                     } else {
                         System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
                     }
                 } else {
                     if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
-                        System.out.printf("%s  -  F  -", row[0].getX().getString());
+                        System.out.printf("%s  -  \uD83D\uDEA9 -", row[0].getX().getString());
+                    } else if (row[0].getStatus().equals(CellStatus.MINED)) {
+                        System.out.printf("%s  -  \uD83D\uDCA3 -", row[0].getX().getString());
                     } else {
                         System.out.printf("%s  -  %s  -", row[0].getX().getString(), row[0].getValue());
                     }
@@ -69,7 +73,9 @@ public class View implements ViewInterface {
             for (int i = 1; i < row.length; i++) {
                 if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
                     if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
-                        System.out.print("-  F  -");
+                        System.out.print("-  \uD83D\uDEA9 -");
+                    } else if (row[i].getStatus().equals(CellStatus.MINED)) {
+                        System.out.print("-  \uD83D\uDCA3 -");
                     } else {
                         System.out.printf("-  %s  -", row[i].getValue());
                     }
@@ -86,7 +92,9 @@ public class View implements ViewInterface {
             System.out.println();
             if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
                 if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
-                    System.out.printf("%s   -  F  -", row[0].getX().getString());
+                    System.out.printf("%s   -  \uD83D\uDEA9 -", row[0].getX().getString());
+                } else if (row[0].getStatus().equals(CellStatus.MINED)) {
+                    System.out.printf("%s   -  \uD83D\uDCA3 -", row[0].getX().getString());
                 } else {
                     System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
                 }
@@ -101,7 +109,9 @@ public class View implements ViewInterface {
             for (int i = 1; i < row.length; i++) {
                 if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
                     if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
-                        System.out.print("-  F  -");
+                        System.out.print("-  \uD83D\uDEA9 -");
+                    } else if (row[i].getStatus().equals(CellStatus.MINED)) {
+                        System.out.print("-  \uD83D\uDCA3 -");
                     } else {
                         System.out.printf("-  %s  -", row[i].getValue());
                     }

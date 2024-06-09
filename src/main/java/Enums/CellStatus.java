@@ -6,5 +6,6 @@ package Enums;
 public enum CellStatus {
     HIDDEN,
     FLAGGED,
+    MINED,
     VISIBLE
 }

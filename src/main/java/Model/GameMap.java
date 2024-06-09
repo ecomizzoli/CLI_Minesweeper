@@ -294,6 +294,17 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
         flood(clickX - 1, clickY + 1);
     }
 
+    public boolean setBomb(int clickX, int clickY) {
+        Cell cell = this.grid.get(clickX, clickY);
+        if (cell == null)
+            return true;
+
+        if (cell.getStatus() == CellStatus.HIDDEN) {
+            cell.setStatus(CellStatus.MINED);
+        }
+        return false;
+    }
+
     public boolean setFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)

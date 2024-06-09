@@ -1,11 +1,13 @@
 package Controller;
 
+import Enums.CellStatus;
 import Enums.GameAction;
 import Interfaces.ControllerInterface;
 import Model.Custom_DS.CharedInt;
 import Model.Model;
 import View.View;
 import Model.GameMap;
+import Model.Custom_DS.Cell;
 
 import java.util.Arrays;
 
@@ -93,9 +95,28 @@ public class Controller implements ControllerInterface {
                                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
                                 System.out.println("The specified column is not within the boundaries of the map size. Please retry.");
                             } else {
+                                GameMap mapBeforeUncovering = MODEL.getGameMap();
+                                Cell curCell = mapBeforeUncovering.getGrid().get(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
                                 MODEL.subsequentTouch(inputRow.getInteger(), Integer.parseInt(inputArray[2]), GameAction.CLICK);
+                                GameMap mapAfterUncovering = MODEL.getGameMap();
                                 System.out.println();
                                 System.out.println();
+                                if (curCell.getValue() == -1) {
+                                    mapAfterUncovering.setBomb(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
+                                    VIEW.printMap(mapAfterUncovering);
+                                    System.out.println();
+                                    System.out.println();
+                                    VIEW.youDied();
+                                    System.exit(0);
+                                }
+                                if (gameWon(mapAfterUncovering)) {
+                                    for (Cell cell: mapAfterUncovering.getCellsWithBombs()) {
+                                        mapAfterUncovering.setBomb(cell.getY(), cell.getX().getInteger());
+                                    }
+                                    VIEW.printMap(mapAfterUncovering);
+                                    VIEW.youWon();
+                                    System.exit(0);
+                                }
                             }
                         }
                     } else {
@@ -134,6 +155,15 @@ public class Controller implements ControllerInterface {
 
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'parseInput'");
+    }
+
+    private boolean gameWon(GameMap mapAfterUncovering) {
+        for (Cell cell : mapAfterUncovering.getCellsWithoutBombs()) {
+            if (!cell.getStatus().equals(CellStatus.VISIBLE)) {
+                return false;
+            }
+        }
+        return true;
     }
     
 }
