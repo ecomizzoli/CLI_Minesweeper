@@ -1,5 +1,6 @@
 package View;
 
+import Enums.CellStatus;
 import Interfaces.ViewInterface;
 import Model.Custom_DS.Cell;
 import Model.GameMap;
@@ -12,53 +13,214 @@ public class View implements ViewInterface {
         Grid grid = map.getGrid();
         Cell[][] cells = grid.getCells();
         for (int i = 0; i < cells.length; i++) {
-            for (int j = 0; j < cells[i].length; j++) {
-                printCell(cells[i][j]);
-            }
+            printRow(cells[i]);
         }
         // TODO Auto-generated method stub
         // throw new UnsupportedOperationException("Unimplemented method 'printMap'");
     }
 
-    private void printCell(Cell cell) {
-        System.out.print("-----\n");
-        System.out.print("-   -\n");
-        System.out.print("-----");
+    private void printRow(Cell[] row) {
+        if (row[0].getX().getInteger() == 0) {
+            // uppermost row
+
+
+            // TODO: Exchange x and y coordinates
+
+            // TODO: Include menu
+
+            System.out.printf("       %s   ", row[0].getY());
+            for (int i = 1; i < row.length; i++) {
+                if (row[i].getY() >= 10) {
+                    System.out.printf("   %s  ", row[i].getY());
+                } else {
+                    System.out.printf("   %s   ", row[i].getY());
+                }
+            }
+            System.out.println();
+            System.out.print("    -------");
+            for (int i = 0; i < row.length - 1 ; i++) {
+                System.out.print("-------");
+            }
+            System.out.println();
+            if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
+                if (row[0].getX().getString().length() == 1) {
+                    if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.printf("%s   -  \uD83D\uDEA9 -", row[0].getX().getString());
+                    } else if (row[0].getStatus().equals(CellStatus.MINED)) {
+                        System.out.printf("%s   -  \uD83D\uDCA3 -", row[0].getX().getString());
+                    } else {
+                        System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    }
+                } else {
+                    if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.printf("%s  -  \uD83D\uDEA9 -", row[0].getX().getString());
+                    } else if (row[0].getStatus().equals(CellStatus.MINED)) {
+                        System.out.printf("%s  -  \uD83D\uDCA3 -", row[0].getX().getString());
+                    } else {
+                        System.out.printf("%s  -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    }
+                }
+            }
+            else {
+                if (row[0].getX().getString().length() == 1) {
+                    System.out.printf("%s   -     -", row[0].getX().getString());
+                } else {
+                    System.out.printf("%s  -     -", row[0].getX().getString());
+                }
+            }
+            for (int i = 1; i < row.length; i++) {
+                if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
+                    if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.print("-  \uD83D\uDEA9 -");
+                    } else if (row[i].getStatus().equals(CellStatus.MINED)) {
+                        System.out.print("-  \uD83D\uDCA3 -");
+                    } else {
+                        System.out.printf("-  %s  -", row[i].getValue());
+                    }
+                } else {
+                    System.out.print("-     -");
+                }
+            }
+            System.out.println();
+            System.out.print("    -------");
+            for (int i = 0; i < row.length - 1; i++) {
+                System.out.print("-------");
+            }
+        } else {
+            System.out.println();
+            if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
+                if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
+                    System.out.printf("%s   -  \uD83D\uDEA9 -", row[0].getX().getString());
+                } else if (row[0].getStatus().equals(CellStatus.MINED)) {
+                    System.out.printf("%s   -  \uD83D\uDCA3 -", row[0].getX().getString());
+                } else {
+                    System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                }
+            }
+            else {
+                if (row[0].getX().getString().length() == 1) {
+                    System.out.printf("%s   -     -", row[0].getX().getString());
+                } else {
+                    System.out.printf("%s  -     -", row[0].getX().getString());
+                }
+            }
+            for (int i = 1; i < row.length; i++) {
+                if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
+                    if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.print("-  \uD83D\uDEA9 -");
+                    } else if (row[i].getStatus().equals(CellStatus.MINED)) {
+                        System.out.print("-  \uD83D\uDCA3 -");
+                    } else {
+                        System.out.printf("-  %s  -", row[i].getValue());
+                    }
+                } else {
+                    System.out.print("-     -");
+                }
+            }
+            System.out.println();
+            System.out.print("    -------");
+            for (int i = 0; i < row.length - 1; i++) {
+                System.out.print("-------");
+            }
+        }
+//        if (cell.getY() == 0 && cell.getX().getInteger() == 0) {
+//            // Upper leftmost cell
+//            for (int i = 0; i < cell; i++) {
+//
+//            }
+//            System.out.printf("     %s  \n", cell.getY());
+//            System.out.print("   -----\n");
+//            System.out.printf("%s  - %s -\n", cell.getX().getString(), cell.getValue());
+//            System.out.print("   -----");
+//        } else if (cell.getY() == 0) {
+//            // leftmost column
+//            System.out.print("   -----\n");
+//            System.out.printf("%s  - %s -\n", cell.getX().getString(), cell.getValue());
+//            System.out.print("   -----");
+//        } else if (cell.getX().getInteger() == 0){
+//            // upper row
+//            System.out.printf("  %s  \n", cell.getY());
+//            System.out.print("-----\n");
+//            System.out.printf("- %s -\n", cell.getValue());
+//            System.out.print("-----");
+//        }
     }
 
     @Override
     public void unsolvableError() {
+        System.out.println("An unsolvable error has occurred. Please restart the game.");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'unsolvableError'");
+        // throw new UnsupportedOperationException("Unimplemented method 'unsolvableError'");
     }
 
     @Override
     public void youWon() {
+        System.out.println("Congratulations! You won the game!");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'youWon'");
+        //throw new UnsupportedOperationException("Unimplemented method 'youWon'");
     }
 
     @Override
     public void youDied() {
+        System.out.println("You died!");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'youDied'");
+        //throw new UnsupportedOperationException("Unimplemented method 'youDied'");
     }
 
     @Override
     public void isLoading() {
+        System.out.println("Please wait while the game is loading!");
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isLoading'");
+        //throw new UnsupportedOperationException("Unimplemented method 'isLoading'");
     }
 
     @Override
     public void printError(String message) {
+        System.out.println("Something went wrong! The following error occurred: " + message);
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'printError'");
+        //throw new UnsupportedOperationException("Unimplemented method 'printError'");
     }
 
     @Override
     public void printMenu() {
+        System.out.println("Welcome to the Minesweeper Game!");
+        System.out.println();
+        System.out.println("Please choose the desired option by typing the corresponding number (press 'quit' to quit the game): ");
+        System.out.println();
+        System.out.println("1: Play on an 8x8 cells map with 12 bombs");
+        System.out.println("2: Play on a 16x16 cells map with 48 bombs");
+        System.out.println("3: Play on a custom map (you choose the size and the number of bombs)");
+        System.out.println("4: Play on a map in JSON format");
+        System.out.println("5: Tutorial");
+        System.out.println();
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'printMenu'");
+        // throw new UnsupportedOperationException("Unimplemented method 'printMenu'");
+    }
+
+    @Override
+    public void printTutorial() {
+        // TODO: Add tutorial
+        System.out.println("Tutorial");
+    }
+
+    @Override
+    public void unsolvableErrorAfterClick() {
+        System.out.println("The map has become unsolvable after your last move. Neither of the player wins.");
+        // TODO Auto-generated method stub
+        // throw new UnsupportedOperationException("Unimplemented method 'unsolvableErrorAfterClick'");
+    }
+
+    @Override
+    public void insufficientBombsError() {
+        System.out.println("The number of bombs you entered is not sufficient. Please try again with a higher number of bombs.");
+        // TODO Auto-generated method stub
+        //throw new UnsupportedOperationException("Unimplemented method 'insufficientBombsError'");
+    }
+
+    @Override
+    public void inadeguateSizeError() {
+        System.out.println("The map you tried to create is of an inadeguate size. Please try again with a different size.");
+        // TODO Auto-generated method stub
+        //throw new UnsupportedOperationException("Unimplemented method 'inadeguateSizeError'");
     }
 }

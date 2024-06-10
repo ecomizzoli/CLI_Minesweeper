@@ -1,71 +1,125 @@
 package Model;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import Enums.CellStatus;
 import Enums.GameMode;
 import Exceptions.MapUnsolvableException;
+import Exceptions.InadeguateSizeException;
+import Exceptions.InsufficientBombsException;
+import Interfaces.CopyableInterface;
 import Model.Custom_DS.Cell;
 import Model.Planning.MapFinder;
 
 /**
  * Is a single instance whose job is to represent the game map and every other parameter required to its building
  */
-public class GameMap {
+public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> {
     private Grid grid;
-    private final int nBombs;
+    private int nBombs;
 
     /**
      * Map is implemented as array of arrays. The external array goes horizontally.
      * Example: this.cells[3] returns the 4-th column of values inside the map.
-     * @param hLength Number of possible x values
-     * @param vLength Number of possible y values
+     * 
+     * 
+     * @param hLength Horizontal width of the map
+     * @param vLength Vertical width of the map
      * @param nBombs Number of bombs to be put on the map
-     * @throws MapUnsolvableException if there are too many bombs
+     * @throws MapUnsolvableException if there are too many bombs, and there *surely* cannot exist a map.
+     * @throws InsufficientBombsException if the number of bombs is less or equal than zero.
+     * @throws InadeguateSizeException if the map's size is not at least 4x4.
      */
-    public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException {
+    public GameMap(int hLength, int vLength, int nBombs, GameMode mode) throws MapUnsolvableException, InsufficientBombsException, InadeguateSizeException {
         
-//        boolean tooManyBombs = densityCheck(hLength, vLength, nBombs, mode);
-//        if (tooManyBombs)
-//            throw new MapUnsolvableException();
+        if (nBombs <= 0)
+            throw new InsufficientBombsException();
+
+        if (tooSmall(hLength, vLength))
+            throw new InadeguateSizeException();
+
+        if (tooDense(hLength, vLength, nBombs, mode))
+            throw new MapUnsolvableException();
 
         this.grid = new Grid(hLength, vLength);
         this.nBombs = nBombs;
     }
+    private GameMap(Grid grid, int nBombs) {
+        this.grid = grid.copy();
+        this.nBombs = nBombs;
+    }
+
+    @Override
+    public GameMap copy() {
+        GameMap newMap = new GameMap(this.grid, this.nBombs);
+        return newMap;
+    }
+
+    @Override
+    public int compareTo(GameMap o) {
+        return this.countBombs() - o.countBombs();
+    }
 
     /**
-     * 
      * @param hLength of the map
      * @param vLength of the map
      * @param nBombs on the map
      * @param mode the gameMode used
-     * @return false if there's surely no way of having a solvable map with these many bombs
+     * @return true if there's surely no way of having a solvable map with these many bombs.
+     * <li>false if there might be a map. Note, however, that its solvability will still depend on the first touch
      */
-    private boolean densityCheck(int hLength, int vLength, int nBombs, GameMode mode) {
+    private boolean tooDense(int hLength, int vLength, int nBombs, GameMode mode) {
         int totalCells = hLength * vLength;
 
         switch (mode) {
             case RANDOM:
                 // If all cells with bombs -> impossible
                 if (nBombs >= totalCells)
-                    return false;
-                return true;
+                    return true;
+                return false;
 
             case RANDOM_SAFE:
             case NO_GUESS:
-                if (nBombs > totalCells - 9)
-                    return false;
-                return true;
+                if (nBombs > totalCells - 4) // 4 if corner, 6 for side, 9 anywhere else
+                    return true;
+                return false;
 
             default:
                 System.err.println("Default?? " + mode);
-                return true;
+                return false;
         }
     }
+    /**
+     * @param clickX of first touch
+     * @param clickY of first touch
+     * @return false if a map cannot exist, given the current number of bombs and location of the first click.
+     */
+    private boolean tooDenseAfterClick(int clickX, int clickY) {
+        int numOfFirstTouchNeighbours = this.getNeighbours(clickX, clickY).size();
+        return this.nBombs > this.grid.getTotalNumberOfCells() - numOfFirstTouchNeighbours;
+    }
+    /**
+     * 
+     * @param hLength
+     * @param vLength
+     * @return false if the map is not at least 4x4.
+     */
+    private boolean tooSmall(int hLength, int vLength) {
+        if (hLength < 4) return true;
+        if (vLength < 4) return true;
+        return false;
+    }
 
-    public void placeRandomly(GameMode mode, int clickX, int clickY) {
+    public void placeRandomly(GameMode mode, int clickX, int clickY) throws MapUnsolvableException {
         
+        if (tooDenseAfterClick(clickX, clickY))
+            throw new MapUnsolvableException();
+
+        // TODO Implement non-random filling in case of dense map?
+
         Cell[][] cells = this.grid.getCells();
         int hLength = cells.length;
         int vLength = cells[0].length;
@@ -92,10 +146,22 @@ public class GameMap {
             bombsToPlace--;
         }
     }
+    /**
+     * Finds and sets the cells of the map to solve a no-guess map, depending on the first click of the user.
+     * @param clickX of the first click
+     * @param clickY of the first click
+     * @throws MapUnsolvableException in no map was found
+     */
+    public void findNoGuessMap(int clickX, int clickY) throws MapUnsolvableException {
 
-    public void findNoGuessMap(int clickX, int clickY) {
+        if (this.tooDenseAfterClick(clickX, clickY))
+            throw new MapUnsolvableException();
+
         MapFinder finder = new MapFinder(this, clickX, clickY);
-        Grid grid = finder.findSolution(null);
+        Grid grid = finder.findSolution();
+
+        if (grid == null)
+            throw new MapUnsolvableException();
         this.grid = grid;
     }
 
@@ -116,23 +182,49 @@ public class GameMap {
 
                 // Read clockwise
                 List<Cell> neighbouringCells = this.getNeighbours(i, j);
-                int totalBombs = this.countBombs(neighbouringCells);
+                int totalBombs = countBombs(neighbouringCells);
 
                 curCell.setValue(totalBombs);
             }
         }
     }
 
-    private int countBombs(List<Cell> listOfCells) {
-        return (int) listOfCells.stream()
-            .filter(x -> x.getValue() == -1)
-            .count();
+    public List<Cell> getCellsWithBombs() {
+        return getCellsFilteringBombs(true);
+    }
+    public List<Cell> getCellsWithoutBombs() {
+        return getCellsFilteringBombs(false);
+    }
+    private List<Cell> getCellsFilteringBombs(boolean yes) {
+        return this.grid.getFlatListOfCells().stream()
+            .filter(x -> yes == (x.getValue() == -1))
+            .collect(Collectors.toCollection(LinkedList::new)); // collected this way, the list is modifiable
     }
 
+    /**
+     * @return number of bombs present in the map
+     */
+    public int countBombs() {
+        return countBombs(this.getCellsWithBombs());
+    }
+    /**
+     * @param listOfCells in which to search for bombs
+     * @return the number of bombs present in the given list
+     */
+    public static int countBombs(List<Cell> listOfCells) {
+        return (int) listOfCells.stream()
+                .filter(x -> x.getValue() == -1)
+                .count();
+    }
+
+    /**
+     * @param cell
+     * @return the neighbours to the sides of the cell (8 for most cells, 5 for side cells, 3 for corner cells)
+     */
     public List<Cell> getNeighbours(Cell cell) {
         return getNeighbours(cell.getX().getInteger(), cell.getY());
     }
-
+    
     /**
      * @param x
      * @param y
@@ -141,20 +233,19 @@ public class GameMap {
     public List<Cell> getNeighbours(int x, int y) {
 
         // Read clockwise
-        List<Cell> neighbours = List.of(
-                this.grid.get(x, y+1),
-                this.grid.get(x+1, y+1),
-                this.grid.get(x+1, y),
-                this.grid.get(x+1, y-1),
-                this.grid.get(x, y-1),
-                this.grid.get(x-1, y-1),
-                this.grid.get(x-1, y),
-                this.grid.get(x-1, y+1)
-            );
+        List<Cell> neighbours = new LinkedList<>();
+        neighbours.add(this.grid.get(x, y+1));
+        neighbours.add(this.grid.get(x+1, y+1));
+        neighbours.add(this.grid.get(x+1, y));
+        neighbours.add(this.grid.get(x+1, y-1));
+        neighbours.add(this.grid.get(x, y-1));
+        neighbours.add(this.grid.get(x-1, y-1));
+        neighbours.add(this.grid.get(x-1, y));
+        neighbours.add(this.grid.get(x-1, y+1));
         
-            return neighbours.stream()
-                .filter(el -> el != null)
-                .toList();
+        return neighbours.stream()
+            .filter(el -> el != null)
+            .collect(Collectors.toCollection(LinkedList::new));
     }
 
     /**
@@ -170,8 +261,8 @@ public class GameMap {
     }
 
     /**
-     * Click is normal. No set/unset actions
-     * // @param map
+     * Uncovers hidden cells depending on where the click was done
+     * @param map
      * @param clickX
      * @param clickY
      */
@@ -192,36 +283,53 @@ public class GameMap {
         if (cell.getValue() != 0)
             return;
 
-        // TODO 8 dimensions?
+        // RECURSION: expand to neighbours. Read clockwise
+        flood(clickX, clickY + 1);
+        flood(clickX + 1, clickY + 1);
+        flood(clickX + 1, clickY);
+        flood(clickX + 1, clickY - 1);
+        flood(clickX, clickY - 1);
+        flood(clickX - 1, clickY - 1);
+        flood(clickX - 1, clickY);
+        flood(clickX - 1, clickY + 1);
+    }
 
-        // RECURSION: expand to neighbours
-        this.flood(clickX - 1, clickY);
-        this.flood(clickX, clickY - 1);
-        this.flood(clickX + 1, clickY);
-        this.flood(clickX, clickY + 1);
+    public boolean setBomb(int clickX, int clickY) {
+        Cell cell = this.grid.get(clickX, clickY);
+        if (cell == null)
+            return true;
+
+        if (cell.getStatus() == CellStatus.HIDDEN) {
+            cell.setStatus(CellStatus.MINED);
+        }
+        return false;
     }
 
     public boolean setFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
-        if (cell == null) {
-            return false;
-        }
+        if (cell == null)
+            return true;
 
         if (cell.getStatus() == CellStatus.HIDDEN) {
             cell.setStatus(CellStatus.FLAGGED);
         }
-        return true;
+        return false;
     }
     public boolean unsetFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)
-            return false;
+            return true;
 
         if (cell.getStatus() == CellStatus.FLAGGED) {
             cell.setStatus(CellStatus.HIDDEN);
         }
-        return true;
+        return false;
     }
+    public static int countFlags(List<Cell> cells) {
+        return (int) cells.stream()
+                    .filter(x -> x.getStatus() == CellStatus.FLAGGED)
+                    .count();
+    } 
 
     // GETTERS AND SETTERS
 
@@ -234,5 +342,7 @@ public class GameMap {
     public void setGrid(Grid grid) {
         this.grid = grid;
     }
-
+    public void setnBombs(int nBombs) {
+        this.nBombs = nBombs;
+    }
 }

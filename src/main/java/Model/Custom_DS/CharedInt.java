@@ -2,8 +2,10 @@ package Model.Custom_DS;
 
 import Interfaces.CharedIntInterface;
 
+import java.util.HashMap;
+
 /**
- * This class encapsulates a non-negative integer and provides an Excel-like representation 
+ * This class encapsulates a non-negative integer and provides an Excel-like representation.
  */
 public class CharedInt implements CharedIntInterface {
 
@@ -19,6 +21,42 @@ public class CharedInt implements CharedIntInterface {
         this.value = value;
 
         this.string = this.buildString(value);
+    }
+
+    public CharedInt(String string) {
+        if (string == null || !string.matches("[A-Z]+")) {
+            throw new ArrayIndexOutOfBoundsException("Value of column cannot be null or not be a sequence of letters" +
+                    " from A through Z");
+        }
+
+        this.value = this.buildValue(string);
+
+        this.string = string;
+    }
+
+    private int buildValue(String string) {
+
+        HashMap<Character, Integer> alphabetMap = new HashMap<>();
+        char character = 'A';
+
+        for (int i = 0; i < ALPHABET_LENGTH; i++) {
+            alphabetMap.put(character, i - 1);
+            character++;
+        }
+
+        int value = 0;
+
+        char[] values = string.toCharArray();
+        int index = 0;
+
+        for (int i = values.length - 1; i >= 0; i--) {
+            value += alphabetMap.get(values[i]) + (int) Math.pow(ALPHABET_LENGTH, index);
+            index++;
+        }
+
+        System.out.println(value);
+
+        return value;
     }
 
     /**
