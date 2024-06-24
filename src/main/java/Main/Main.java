@@ -26,14 +26,10 @@ public class Main {
 
         VIEW.printMenu();
 
-        boolean invalidInput;
-
         do {
             Scanner scan = new Scanner(System.in);
             String option = scan.next();
             String command;
-
-            invalidInput = false;
 
             switch (option) {
                 case "1":
@@ -88,6 +84,8 @@ public class Main {
                     }
                 case "5":
                     VIEW.printTutorial();
+                    System.out.println();
+                    VIEW.printMenu();
                     break;
                 case "quit":
                     System.out.println("Thank you for playing Minesweeper!");
@@ -95,9 +93,8 @@ public class Main {
                 default:
                     System.out.println("You entered an invalid option. Please type the desired option again:");
                     System.out.println();
-                    invalidInput = true;
             }
-        } while (invalidInput);
+        } while (true);
 
         // GameMap map = new GameMap(30, 16, 120, GameMode.NO_GUESS);
         // Add your part

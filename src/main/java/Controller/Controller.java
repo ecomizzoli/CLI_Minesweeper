@@ -140,8 +140,8 @@ public class Controller implements ControllerInterface {
                                 System.out.println();
                                 System.out.println();
                             }
+                            commandCount++;
                         }
-                        commandCount++;
                     } else {
                         System.out.println("You already made your first guess!");
                     }
