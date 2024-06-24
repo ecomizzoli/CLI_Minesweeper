@@ -5,7 +5,6 @@ import Exceptions.InadeguateSizeException;
 import Exceptions.InsufficientBombsException;
 import Exceptions.MapUnsolvableException;
 import Model.Model;
-import Model.GameMap;
 import View.View;
 
 import java.util.Scanner;

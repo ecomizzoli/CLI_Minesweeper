@@ -6,8 +6,6 @@ import Model.Custom_DS.Cell;
 import Model.GameMap;
 import Model.Grid;
 
-import javax.swing.plaf.synth.SynthOptionPaneUI;
-
 public class View implements ViewInterface {
 
     @Override
