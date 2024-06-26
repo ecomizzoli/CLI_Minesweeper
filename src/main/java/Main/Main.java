@@ -29,57 +29,94 @@ public class Main {
             Scanner scan = new Scanner(System.in);
             String option = scan.next();
             String command;
+            GameMode gameMode = null;
 
             switch (option) {
                 case "1":
                     // TODO: Implement option 1
-                    System.out.println("You chose option 1.\n");
-                    MODEL.initializeMap(8, 8, 12, GameMode.NO_GUESS);
+                    System.out.println("You chose option 1 (8x8 grid with 12 bombs).\n");
+                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
+                            "or random safe):");
+                    while (gameMode == null) {
+                        command = scan.nextLine();
+                        gameMode = CONTROLLER.parseGameModeInput(command);
+                    }
+                    System.out.println();
+                    System.out.println("Playing in game mode " + gameMode);
+                    System.out.println();
+                    MODEL.initializeMap(8, 8, 12, gameMode);
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
                     System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
                         command = scan.nextLine();
-                        CONTROLLER.parseInput(command);
+                        CONTROLLER.parseGameInput(command);
                     }
                 case "2":
                     // TODO: Implement option 2
-                    System.out.println("You chose option 2.\n");
-                    MODEL.initializeMap(16, 16, 48, GameMode.NO_GUESS);
+                    System.out.println("You chose option 2 (16x16 grid with 48 bombs).\n");
+                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
+                            "or random safe):");
+                    while (gameMode == null) {
+                        command = scan.nextLine();
+                        gameMode = CONTROLLER.parseGameModeInput(command);
+                    }
+                    System.out.println();
+                    System.out.println("Playing in game mode " + gameMode);
+                    System.out.println();
+                    MODEL.initializeMap(16, 16, 48, gameMode);
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
                     System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
                         command = scan.nextLine();
-                        CONTROLLER.parseInput(command);
+                        CONTROLLER.parseGameInput(command);
                     }
                 case "3":
                     // TODO: Implement option 3
-                    System.out.println("You chose option 3.\n");
+                    System.out.println("You chose option 3 (custom map).\n");
                     System.out.println("Please choose the number of vertical cells: ");
                     int vLength = scan.nextInt();
                     System.out.println("Please choose the number of horizontal cells: ");
                     int hLength = scan.nextInt();
                     System.out.println("Please choose the number of bombs: ");
                     int nBombs = scan.nextInt();
-                    MODEL.initializeMap(vLength, hLength, nBombs, GameMode.NO_GUESS);
+                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
+                            "or random safe):");
+                    while (gameMode == null) {
+                        command = scan.nextLine();
+                        gameMode = CONTROLLER.parseGameModeInput(command);
+                    }
+                    System.out.println();
+                    System.out.println("Playing in game mode " + gameMode);
+                    System.out.println();
+                    MODEL.initializeMap(vLength, hLength, nBombs, gameMode);
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
                     System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
                         command = scan.nextLine();
-                        CONTROLLER.parseInput(command);
+                        CONTROLLER.parseGameInput(command);
                     }
                 case "4":
                     // TODO: Implement option 4
-                    System.out.println("You chose option 4.\n");
+                    System.out.println("You chose option 4 (map in JSON format).\n");
+                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
+                            "or random safe):");
+                    while (gameMode == null) {
+                        command = scan.nextLine();
+                        gameMode = CONTROLLER.parseGameModeInput(command);
+                    }
+                    System.out.println();
+                    System.out.println("Playing in game mode " + gameMode);
+                    System.out.println();
                     System.out.println("Please enter a command (press 'help' for assistance): ");
                     while (true) {
                         command = scan.nextLine();
-                        CONTROLLER.parseInput(command);
+                        CONTROLLER.parseGameInput(command);
                     }
                 case "5":
                     VIEW.printTutorial();

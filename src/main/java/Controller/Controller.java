@@ -2,6 +2,7 @@ package Controller;
 
 import Enums.CellStatus;
 import Enums.GameAction;
+import Enums.GameMode;
 import Interfaces.ControllerInterface;
 import Model.Custom_DS.CharedInt;
 import Model.Model;
@@ -23,7 +24,7 @@ public class Controller implements ControllerInterface {
     }
 
     @Override
-    public void parseInput(String input) {
+    public void parseGameInput(String input) {
 
         if (!input.isEmpty()) {
             String[] inputArray = input.split(" ");
@@ -155,6 +156,33 @@ public class Controller implements ControllerInterface {
 
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'parseInput'");
+    }
+
+    @Override
+    public GameMode parseGameModeInput(String input) {
+
+        GameMode gameMode = null;
+
+        if (!input.isEmpty()) {
+
+            switch (input) {
+                case "no guess":
+                    gameMode = GameMode.NO_GUESS;
+                    break;
+                case "random":
+                    gameMode = GameMode.RANDOM;
+                    break;
+                case "random safe":
+                    gameMode = GameMode.RANDOM_SAFE;
+                    break;
+                default:
+                    System.out.println("You entered an invalid game mode. Please reenter.");
+                    System.out.println();
+                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
+                            " or random safe):");
+            }
+        }
+        return gameMode;
     }
 
     private boolean gameWon(GameMap mapAfterUncovering) {
