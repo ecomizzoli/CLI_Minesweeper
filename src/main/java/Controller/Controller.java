@@ -34,7 +34,7 @@ public class Controller implements ControllerInterface {
                     System.out.println("\"init\" - to make your first guess, specifying a sequence of capital letters for the row" +
                             "and a number for the column you would like to make your first guess on, separated by a whitespace respectively\n" +
                             " (e.g. init C 4, init AD 1, init AA 15, etc.)");
-                    System.out.println("\"uncover\" - to reveal a cell, specifying row and column as for \"init\".");
+                    System.out.println("\"set\" - To reveal a cell, specify row and column as for \"init\".");
                     System.out.println("\"flag\" - to flag a cell, specifying row and column as for \"init\".");
                     System.out.println("\"unflag\"  - to unflag a cell, specifying row and column as for \"init\".");
                     System.out.println("\"quit\" - to quit the game.");
@@ -83,7 +83,7 @@ public class Controller implements ControllerInterface {
                         }
                     }
                     break;
-                case "uncover":
+                case "set":
                     if (commandCount > 0) {
                         if (inputArray.length != 3) {
                             System.out.println("You did not specify a cell or entered too many cells to uncover. Please retry.");

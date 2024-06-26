@@ -13,69 +13,67 @@ public class View implements ViewInterface {
         Grid grid = map.getGrid();
         Cell[][] cells = grid.getCells();
         for (int i = 0; i < cells.length; i++) {
-            printRow(cells[i]);
+            printRow(cells, i);
         }
         // TODO Auto-generated method stub
         // throw new UnsupportedOperationException("Unimplemented method 'printMap'");
     }
 
-    private void printRow(Cell[] row) {
-        if (row[0].getX().getInteger() == 0) {
-            // uppermost row
+    private void printRow(Cell[][] cells, int index) {
 
+        if (index == 0) {
+            // uppermost row
 
             // TODO: Exchange x and y coordinates
 
-            // TODO: Include menu
-
-            System.out.printf("       %s   ", row[0].getY());
-            for (int i = 1; i < row.length; i++) {
-                if (row[i].getY() >= 10) {
-                    System.out.printf("   %s  ", row[i].getY());
+            System.out.printf("       %s   ", cells[0][0].getX().getString());
+            for (int i = 1; i < cells.length; i++) {
+                if (cells[i][0].getX().getString().length() == 1) {
+                    System.out.printf("   %s   ", cells[i][0].getX().getString());
                 } else {
-                    System.out.printf("   %s   ", row[i].getY());
+                    System.out.printf("   %s  ", cells[i][0].getX().getString());
                 }
             }
             System.out.println();
             System.out.print("    -------");
-            for (int i = 0; i < row.length - 1 ; i++) {
+            for (int i = 0; i < cells.length - 1 ; i++) {
                 System.out.print("-------");
             }
             System.out.println();
-            if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
-                if (row[0].getX().getString().length() == 1) {
-                    if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
-                        System.out.printf("%s   -  \uD83D\uDEA9 -", row[0].getX().getString());
-                    } else if (row[0].getStatus().equals(CellStatus.MINED)) {
-                        System.out.printf("%s   -  \uD83D\uDCA3 -", row[0].getX().getString());
+            if (!cells[0][index].getStatus().equals(CellStatus.HIDDEN)) {
+                if (cells[0][index].getY() >= 10) {
+                    if (cells[0][index].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.printf("%s    -  \uD83D\uDEA9 -", cells[0][index].getY());
+                    } else if (cells[0][index].getStatus().equals(CellStatus.MINED)) {
+                        System.out.printf("%s    -  \uD83D\uDCA3 -", cells[0][index].getY());
                     } else {
-                        System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                        System.out.printf("%s    -  %s  -", cells[0][index].getY(), cells[0][index].getValue());
                     }
                 } else {
-                    if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
-                        System.out.printf("%s  -  \uD83D\uDEA9 -", row[0].getX().getString());
-                    } else if (row[0].getStatus().equals(CellStatus.MINED)) {
-                        System.out.printf("%s  -  \uD83D\uDCA3 -", row[0].getX().getString());
+                    if (cells[0][index].getStatus().equals(CellStatus.FLAGGED)) {
+                        System.out.printf("%s   -  \uD83D\uDEA9 -", cells[0][index].getY());
+                    } else if (cells[0][index].getStatus().equals(CellStatus.MINED)) {
+                        System.out.printf("%s   -  \uD83D\uDCA3 -", cells[0][index].getY());
                     } else {
-                        System.out.printf("%s  -  %s  -", row[0].getX().getString(), row[0].getValue());
+                        System.out.printf("%s   -  %s  -", cells[0][index].getY(), cells[0][index].getValue());
                     }
                 }
             }
             else {
-                if (row[0].getX().getString().length() == 1) {
-                    System.out.printf("%s   -     -", row[0].getX().getString());
+                if (cells[0][index].getY() >= 10) {
+                    System.out.printf("%s  -     -", cells[0][index].getY());
                 } else {
-                    System.out.printf("%s  -     -", row[0].getX().getString());
+                    System.out.printf("%s   -     -", cells[0][index].getY());
                 }
             }
-            for (int i = 1; i < row.length; i++) {
-                if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
-                    if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
+            for (int i = 1; i < cells.length; i++) {
+                if (!cells[i][index].getStatus().equals(CellStatus.HIDDEN)) {
+                    if (cells[i][index].getStatus().equals(CellStatus.FLAGGED)) {
                         System.out.print("-  \uD83D\uDEA9 -");
-                    } else if (row[i].getStatus().equals(CellStatus.MINED)) {
+                    } else if (cells[i][index].getStatus().equals(CellStatus.MINED)) {
                         System.out.print("-  \uD83D\uDCA3 -");
                     } else {
-                        System.out.printf("-  %s  -", row[i].getValue());
+                        System.out.printf("-  %s  -", cells[i][index].getValue());
                     }
                 } else {
                     System.out.print("-     -");
@@ -83,35 +81,40 @@ public class View implements ViewInterface {
             }
             System.out.println();
             System.out.print("    -------");
-            for (int i = 0; i < row.length - 1; i++) {
+            for (int i = 0; i < cells.length - 1; i++) {
                 System.out.print("-------");
             }
         } else {
+            // row is not the first one and does therefore not contain the CharedInt x-values
             System.out.println();
-            if (!row[0].getStatus().equals(CellStatus.HIDDEN)) {
-                if (row[0].getStatus().equals(CellStatus.FLAGGED)) {
-                    System.out.printf("%s   -  \uD83D\uDEA9 -", row[0].getX().getString());
-                } else if (row[0].getStatus().equals(CellStatus.MINED)) {
-                    System.out.printf("%s   -  \uD83D\uDCA3 -", row[0].getX().getString());
+            if (!cells[0][index].getStatus().equals(CellStatus.HIDDEN)) {
+                if (cells[0][index].getStatus().equals(CellStatus.FLAGGED)) {
+                    System.out.printf("%s   -  \uD83D\uDEA9 -", cells[0][index].getY());
+                } else if (cells[0][index].getStatus().equals(CellStatus.MINED)) {
+                    System.out.printf("%s   -  \uD83D\uDCA3 -", cells[0][index].getY());
                 } else {
-                    System.out.printf("%s   -  %s  -", row[0].getX().getString(), row[0].getValue());
+                    if (cells[0][index].getY() >= 10) {
+                        System.out.printf("%s  -  %s  -", cells[0][index].getY(), cells[0][index].getValue());
+                    } else {
+                        System.out.printf("%s   -  %s  -", cells[0][index].getY(), cells[0][index].getValue());
+                    }
                 }
             }
             else {
-                if (row[0].getX().getString().length() == 1) {
-                    System.out.printf("%s   -     -", row[0].getX().getString());
+                if (cells[0][index].getY() >= 10) {
+                    System.out.printf("%s  -     -", cells[0][index].getY());
                 } else {
-                    System.out.printf("%s  -     -", row[0].getX().getString());
+                    System.out.printf("%s   -     -", cells[0][index].getY());
                 }
             }
-            for (int i = 1; i < row.length; i++) {
-                if (!row[i].getStatus().equals(CellStatus.HIDDEN)) {
-                    if (row[i].getStatus().equals(CellStatus.FLAGGED)) {
+            for (int i = 1; i < cells.length; i++) {
+                if (!cells[i][index].getStatus().equals(CellStatus.HIDDEN)) {
+                    if (cells[i][index].getStatus().equals(CellStatus.FLAGGED)) {
                         System.out.print("-  \uD83D\uDEA9 -");
-                    } else if (row[i].getStatus().equals(CellStatus.MINED)) {
+                    } else if (cells[i][index].getStatus().equals(CellStatus.MINED)) {
                         System.out.print("-  \uD83D\uDCA3 -");
                     } else {
-                        System.out.printf("-  %s  -", row[i].getValue());
+                        System.out.printf("-  %s  -", cells[i][index].getValue());
                     }
                 } else {
                     System.out.print("-     -");
@@ -119,7 +122,7 @@ public class View implements ViewInterface {
             }
             System.out.println();
             System.out.print("    -------");
-            for (int i = 0; i < row.length - 1; i++) {
+            for (int i = 0; i < cells.length - 1; i++) {
                 System.out.print("-------");
             }
         }
