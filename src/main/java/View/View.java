@@ -12,7 +12,7 @@ public class View implements ViewInterface {
     public void printMap(GameMap map) {
         Grid grid = map.getGrid();
         Cell[][] cells = grid.getCells();
-        for (int i = 0; i < cells.length; i++) {
+        for (int i = 0; i < cells[0].length; i++) {
             printRow(cells, i);
         }
         // TODO Auto-generated method stub

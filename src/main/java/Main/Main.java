@@ -92,7 +92,7 @@ public class Main {
                     System.out.println();
                     System.out.println("Playing in game mode " + gameMode);
                     System.out.println();
-                    MODEL.initializeMap(vLength, hLength, nBombs, gameMode);
+                    MODEL.initializeMap(hLength, vLength, nBombs, gameMode);
                     VIEW.printMap(MODEL.getGameMap());
                     System.out.println();
                     System.out.println();
