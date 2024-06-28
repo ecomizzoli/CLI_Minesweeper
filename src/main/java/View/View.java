@@ -158,6 +158,8 @@ public class View implements ViewInterface {
 
     @Override
     public void youWon() {
+        System.out.println();
+        System.out.println();
         System.out.println("Congratulations! You won the game!");
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'youWon'");
@@ -165,6 +167,8 @@ public class View implements ViewInterface {
 
     @Override
     public void youDied() {
+        System.out.println();
+        System.out.println();
         System.out.println("You died!");
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'youDied'");
@@ -238,5 +242,15 @@ public class View implements ViewInterface {
         System.out.println("The map you tried to create is of an inadeguate size. Please try again with a different size.");
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'inadeguateSizeError'");
+    }
+
+    @Override
+    public void indexOutOfBoundsError(String orientation) {
+        System.out.println("The specified " + orientation + " is not within the boundaries of the map size. Please retry.");
+    }
+
+    @Override
+    public void cellSpecificationError(String operation) {
+        System.out.println("You did not specify a cell or entered too many cells to " + operation + ". Please retry.");
     }
 }

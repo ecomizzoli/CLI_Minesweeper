@@ -35,8 +35,8 @@ public class Main {
                 case "1":
                     // TODO: Implement option 1
                     System.out.println("You chose option 1 (8x8 grid with 12 bombs).\n");
-                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
-                            "or random safe):");
+                    System.out.println("Please enter the game mode in which you want to play ('no guess', 'random'" +
+                            " or 'random safe'):");
                     while (gameMode == null) {
                         command = scan.nextLine();
                         gameMode = CONTROLLER.parseGameModeInput(command);
@@ -56,8 +56,8 @@ public class Main {
                 case "2":
                     // TODO: Implement option 2
                     System.out.println("You chose option 2 (16x16 grid with 48 bombs).\n");
-                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
-                            "or random safe):");
+                    System.out.println("Please enter the game mode in which you want to play ('no guess', 'random'" +
+                            " or 'random safe'):");
                     while (gameMode == null) {
                         command = scan.nextLine();
                         gameMode = CONTROLLER.parseGameModeInput(command);
@@ -83,8 +83,8 @@ public class Main {
                     int hLength = scan.nextInt();
                     System.out.println("Please choose the number of bombs: ");
                     int nBombs = scan.nextInt();
-                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
-                            "or random safe):");
+                    System.out.println("Please enter the game mode in which you want to play ('no guess', 'random'" +
+                            " or 'random safe'):");
                     while (gameMode == null) {
                         command = scan.nextLine();
                         gameMode = CONTROLLER.parseGameModeInput(command);
@@ -104,8 +104,8 @@ public class Main {
                 case "4":
                     // TODO: Implement option 4
                     System.out.println("You chose option 4 (map in JSON format).\n");
-                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
-                            "or random safe):");
+                    System.out.println("Please enter the game mode in which you want to play ('no guess', 'random'" +
+                            " or 'random safe'):");
                     while (gameMode == null) {
                         command = scan.nextLine();
                         gameMode = CONTROLLER.parseGameModeInput(command);

@@ -48,33 +48,40 @@ public class Controller implements ControllerInterface {
                     break;
                 case "flag":
                     if (inputArray.length != 3) {
-                        System.out.println("You did not specify a cell or entered too many cells to flag. Please retry.");
+                        VIEW.cellSpecificationError("flag");
                     } else {
-                        CharedInt inputRow = new CharedInt(inputArray[1]);
-                        if (inputRow.getInteger() < 0 || inputRow.getInteger() > MODEL.getGameMap().getGrid().getCells().length) {
-                            System.out.println("The specified row is not within the boundaries of the map size. Please retry.");
-                        } else if (Integer.parseInt(inputArray[2]) < 0 ||
-                                Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                            System.out.println("The specified column is not within the boundaries of the map size. Please retry.");
-                        } else {
-                            GameMap currentMap = MODEL.getGameMap();
-                            currentMap.setFlag(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
-                            VIEW.printMap(currentMap);
+                        if (MODEL.getGameMap().getCellsFilteringFlags().size() + 1 > MODEL.getGameMap().getCellsWithBombs().size()) {
                             System.out.println();
+                            System.out.println("You cannot flag more cells than there are bombs.");
                             System.out.println();
+                        }
+                        else {
+                            CharedInt inputRow = new CharedInt(inputArray[1]);
+                            if (inputRow.getInteger() < 0 || inputRow.getInteger() > MODEL.getGameMap().getGrid().getCells().length) {
+                                VIEW.indexOutOfBoundsError("row");
+                            } else if (Integer.parseInt(inputArray[2]) < 0 ||
+                                    Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
+                                VIEW.indexOutOfBoundsError("column");
+                            } else {
+                                GameMap currentMap = MODEL.getGameMap();
+                                currentMap.setFlag(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
+                                VIEW.printMap(currentMap);
+                                System.out.println();
+                                System.out.println();
+                            }
                         }
                     }
                     break;
                 case "unflag":
                     if (inputArray.length != 3) {
-                        System.out.println("You did not specify a cell or entered too many cells to unflag. Please retry.");
+                        VIEW.cellSpecificationError("unflag");
                     } else {
                         CharedInt inputRow = new CharedInt(inputArray[1]);
                         if (inputRow.getInteger() < 0 || inputRow.getInteger() > MODEL.getGameMap().getGrid().getCells().length) {
-                            System.out.println("The specified row is not within the boundaries of the map size. Please retry.");
+                            VIEW.indexOutOfBoundsError("row");
                         } else if (Integer.parseInt(inputArray[2]) < 0 ||
                                 Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                            System.out.println("The specified column is not within the boundaries of the map size. Please retry.");
+                            VIEW.indexOutOfBoundsError("column");
                         } else {
                             GameMap currentMap = MODEL.getGameMap();
                             currentMap.unsetFlag(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
@@ -87,14 +94,14 @@ public class Controller implements ControllerInterface {
                 case "set":
                     if (commandCount > 0) {
                         if (inputArray.length != 3) {
-                            System.out.println("You did not specify a cell or entered too many cells to uncover. Please retry.");
+                            VIEW.cellSpecificationError("uncover");
                         } else {
                             CharedInt inputRow = new CharedInt(inputArray[1]);
                             if (inputRow.getInteger() < 0 || inputRow.getInteger() > MODEL.getGameMap().getGrid().getCells().length) {
-                                System.out.println("The specified row is not within the boundaries of the map size. Please retry.");
+                                VIEW.indexOutOfBoundsError("row");
                             } else if (Integer.parseInt(inputArray[2]) < 0 ||
                                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                                System.out.println("The specified column is not within the boundaries of the map size. Please retry.");
+                                VIEW.indexOutOfBoundsError("column");
                             } else {
                                 GameMap mapBeforeUncovering = MODEL.getGameMap();
                                 Cell curCell = mapBeforeUncovering.getGrid().get(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
@@ -127,17 +134,25 @@ public class Controller implements ControllerInterface {
                 case "init":
                     if (commandCount == 0) {
                         if (inputArray.length != 3) {
-                            System.out.println("You did not specify a cell or entered too many cells to make your first guess. Please retry.");
+                            VIEW.cellSpecificationError("make your first guess");
                         } else {
                             CharedInt inputRow = new CharedInt(inputArray[1]);
                             if (inputRow.getInteger() < 0 || inputRow.getInteger() > MODEL.getGameMap().getGrid().getCells().length) {
-                                System.out.println("The specified row is not within the boundaries of the map size. Please retry.");
+                                VIEW.indexOutOfBoundsError("row");
                             } else if (Integer.parseInt(inputArray[2]) < 0 ||
                                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                                System.out.println("The specified column is not within the boundaries of the map size. Please retry.");
+                                VIEW.indexOutOfBoundsError("column");
                             } else {
                                 MODEL.firstTouch(inputRow.getInteger(), Integer.parseInt(inputArray[2]));
                                 MODEL.subsequentTouch(inputRow.getInteger(), Integer.parseInt(inputArray[2]), GameAction.CLICK);
+                                if (!checkMapValidity(MODEL.getGameMap())) {
+                                    System.out.println();
+                                    System.out.println();
+                                    System.out.println("The map is not solvable with the position you want to start the game with. " +
+                                            "Please choose another position, another number of bombs, another game mode" +
+                                            " or try it with another map.");
+                                    System.exit(0);
+                                }
                                 System.out.println();
                                 System.out.println();
                             }
@@ -178,8 +193,8 @@ public class Controller implements ControllerInterface {
                 default:
                     System.out.println("You entered an invalid game mode. Please reenter.");
                     System.out.println();
-                    System.out.println("Please enter the game mode in which you want to play (no guess, random" +
-                            " or random safe):");
+                    System.out.println("Please enter the game mode in which you want to play ('no guess', 'random'" +
+                            " or 'random safe'):");
             }
         }
         return gameMode;
@@ -192,6 +207,18 @@ public class Controller implements ControllerInterface {
             }
         }
         return true;
+    }
+
+    private boolean checkMapValidity(GameMap map) {
+        Cell[][] grid = map.getGrid().getCells();
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (grid[i][j].getValue() != 0) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
     
 }
