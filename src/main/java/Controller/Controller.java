@@ -49,137 +49,135 @@ public class Controller implements ControllerInterface {
                         System.exit(0);
                         break;
                     case "flag":
-                        if (commandCount > 0) {
-                            if (inputArray.length != 3) {
-                                VIEW.cellSpecificationError("flag");
+                        if (commandCount <= 0) {
+                            System.out.println("You need to make your first guess before performing any other operation!");
+                            return;
+                        }
+                        if (inputArray.length != 3) {
+                            VIEW.cellSpecificationError("flag");
+                        } else if (MODEL.getGameMap().getCellsFilteringFlags().size() + 1 > MODEL.getGameMap().getCellsWithBombs().size()) {
+                            System.out.println("You cannot flag more cells than there are bombs. Please retry.");
+                            System.out.println();
+                        } else {
+                            CharedInt inputColumn = new CharedInt(inputArray[1]);
+                            if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
+                                VIEW.indexOutOfBoundsError("column");
+                            } else if (Integer.parseInt(inputArray[2]) < 0 ||
+                                    Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
+                                VIEW.indexOutOfBoundsError("row");
                             } else {
-                                if (MODEL.getGameMap().getCellsFilteringFlags().size() + 1 > MODEL.getGameMap().getCellsWithBombs().size()) {
-                                    System.out.println("You cannot flag more cells than there are bombs. Please retry.");
+                                GameMap currentMap = MODEL.getGameMap();
+                                Cell cell = currentMap.getGrid().get(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                if (cell.getStatus() == CellStatus.VISIBLE) {
+                                    System.out.println("You cannot flag a visible cell. Please retry.");
                                     System.out.println();
                                 } else {
-                                    CharedInt inputColumn = new CharedInt(inputArray[1]);
-                                    if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
-                                        VIEW.indexOutOfBoundsError("column");
-                                    } else if (Integer.parseInt(inputArray[2]) < 0 ||
-                                            Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                                        VIEW.indexOutOfBoundsError("row");
-                                    } else {
-                                        GameMap currentMap = MODEL.getGameMap();
-                                        Cell cell = currentMap.getGrid().get(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                        if (cell.getStatus() == CellStatus.VISIBLE) {
-                                            System.out.println("You cannot flag a visible cell. Please retry.");
-                                            System.out.println();
-                                        } else {
-                                            currentMap.setFlag(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                            VIEW.printMap(currentMap);
-                                            System.out.println();
-                                            System.out.println();
-                                        }
-                                    }
+                                    currentMap.setFlag(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                    VIEW.printMap(currentMap);
+                                    System.out.println();
+                                    System.out.println();
                                 }
                             }
-                        } else {
-                            System.out.println("You need to make your first guess before performing any other operation!");
                         }
                         break;
                     case "unflag":
-                        if (commandCount > 0) {
-                            if (inputArray.length != 3) {
-                                VIEW.cellSpecificationError("unflag");
+                        if (commandCount <= 0) {
+                            System.out.println("You need to make your first guess before performing any other operation!");
+                            return;
+                        }
+                        if (inputArray.length != 3) {
+                            VIEW.cellSpecificationError("unflag");
+                        } else {
+                            CharedInt inputColumn = new CharedInt(inputArray[1]);
+                            if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
+                                VIEW.indexOutOfBoundsError("column");
+                            } else if (Integer.parseInt(inputArray[2]) < 0 ||
+                                    Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
+                                VIEW.indexOutOfBoundsError("row");
                             } else {
-                                CharedInt inputColumn = new CharedInt(inputArray[1]);
-                                if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
-                                    VIEW.indexOutOfBoundsError("column");
-                                } else if (Integer.parseInt(inputArray[2]) < 0 ||
-                                        Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                                    VIEW.indexOutOfBoundsError("row");
+                                GameMap currentMap = MODEL.getGameMap();
+                                Cell cell = currentMap.getGrid().get(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                if (!(cell.getStatus() == CellStatus.FLAGGED)) {
+                                    System.out.println("You can only unflag a flagged cell. Please retry.");
+                                    System.out.println();
                                 } else {
-                                    GameMap currentMap = MODEL.getGameMap();
-                                    Cell cell = currentMap.getGrid().get(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                    if (!(cell.getStatus() == CellStatus.FLAGGED)) {
-                                        System.out.println("You can only unflag a flagged cell. Please retry.");
-                                        System.out.println();
-                                    } else {
-                                        currentMap.unsetFlag(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                        VIEW.printMap(currentMap);
-                                        System.out.println();
-                                        System.out.println();
-                                    }
+                                    currentMap.unsetFlag(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                    VIEW.printMap(currentMap);
+                                    System.out.println();
+                                    System.out.println();
                                 }
                             }
-                        } else {
-                            System.out.println("You need to make your first guess before performing any other operation!");
                         }
                         break;
                     case "set":
-                        if (commandCount > 0) {
-                            if (inputArray.length != 3) {
-                                VIEW.cellSpecificationError("uncover");
+                        if (commandCount <= 0) {
+                            System.out.println("You need to make your first guess before performing any other operation!");
+                            return;
+                        }
+                        if (inputArray.length != 3) {
+                            VIEW.cellSpecificationError("uncover");
+                        } else {
+                            CharedInt inputColumn = new CharedInt(inputArray[1]);
+                            if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
+                                VIEW.indexOutOfBoundsError("column");
+                            } else if (Integer.parseInt(inputArray[2]) < 0 ||
+                                    Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
+                                VIEW.indexOutOfBoundsError("row");
                             } else {
-                                CharedInt inputColumn = new CharedInt(inputArray[1]);
-                                if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
-                                    VIEW.indexOutOfBoundsError("column");
-                                } else if (Integer.parseInt(inputArray[2]) < 0 ||
-                                        Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                                    VIEW.indexOutOfBoundsError("row");
-                                } else {
-                                    GameMap mapBeforeUncovering = MODEL.getGameMap();
-                                    Cell curCell = mapBeforeUncovering.getGrid().get(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                    MODEL.subsequentTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]), GameAction.CLICK);
-                                    GameMap mapAfterUncovering = MODEL.getGameMap();
+                                GameMap mapBeforeUncovering = MODEL.getGameMap();
+                                Cell curCell = mapBeforeUncovering.getGrid().get(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                MODEL.subsequentTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]), GameAction.CLICK);
+                                GameMap mapAfterUncovering = MODEL.getGameMap();
+                                System.out.println();
+                                System.out.println();
+                                if (curCell.getValue() == -1) {
+                                    mapAfterUncovering.setBomb(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                    VIEW.printMap(mapAfterUncovering);
                                     System.out.println();
                                     System.out.println();
-                                    if (curCell.getValue() == -1) {
-                                        mapAfterUncovering.setBomb(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                        VIEW.printMap(mapAfterUncovering);
-                                        System.out.println();
-                                        System.out.println();
-                                        VIEW.youDied();
-                                        System.exit(0);
+                                    VIEW.youDied();
+                                    System.exit(0);
+                                }
+                                if (gameWon(mapAfterUncovering)) {
+                                    for (Cell cell : mapAfterUncovering.getCellsWithBombs()) {
+                                        mapAfterUncovering.setBomb(cell.getY(), cell.getX().getInteger());
                                     }
-                                    if (gameWon(mapAfterUncovering)) {
-                                        for (Cell cell : mapAfterUncovering.getCellsWithBombs()) {
-                                            mapAfterUncovering.setBomb(cell.getY(), cell.getX().getInteger());
-                                        }
-                                        VIEW.printMap(mapAfterUncovering);
-                                        VIEW.youWon();
-                                        System.exit(0);
-                                    }
+                                    VIEW.printMap(mapAfterUncovering);
+                                    VIEW.youWon();
+                                    System.exit(0);
                                 }
                             }
-                        } else {
-                            System.out.println("You need to make your first guess before performing any other operation!");
                         }
                         break;
                     case "init":
-                        if (commandCount == 0) {
-                            if (inputArray.length != 3) {
-                                VIEW.cellSpecificationError("make your first guess");
-                            } else {
-                                CharedInt inputColumn = new CharedInt(inputArray[1]);
-                                if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
-                                    VIEW.indexOutOfBoundsError("column");
-                                } else if (Integer.parseInt(inputArray[2]) < 0 ||
-                                        Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
-                                    VIEW.indexOutOfBoundsError("row");
-                                } else {
-                                    MODEL.firstTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
-                                    MODEL.subsequentTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]), GameAction.CLICK);
-                                    if (!checkMapValidity(MODEL.getGameMap())) {
-                                        System.out.println();
-                                        System.out.println();
-                                        System.out.println("The map is not solvable with the position you want to start the game with. " +
-                                                "Please choose another position, another number of bombs, another game mode" +
-                                                " or try it with another map.");
-                                        System.exit(0);
-                                    }
-                                    System.out.println();
-                                    System.out.println();
-                                    commandCount++;
-                                }
-                            }
-                        } else {
+                        if (commandCount > 0) {
                             System.out.println("You already made your first guess!");
+                            return;
+                        }
+                        if (inputArray.length != 3) {
+                            VIEW.cellSpecificationError("make your first guess");
+                        } else {
+                            CharedInt inputColumn = new CharedInt(inputArray[1]);
+                            if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
+                                VIEW.indexOutOfBoundsError("column");
+                            } else if (Integer.parseInt(inputArray[2]) < 0 ||
+                                    Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
+                                VIEW.indexOutOfBoundsError("row");
+                            } else {
+                                MODEL.firstTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
+                                MODEL.subsequentTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]), GameAction.CLICK);
+                                if (!checkMapValidity(MODEL.getGameMap())) {
+                                    System.out.println();
+                                    System.out.println();
+                                    System.out.println("The map is not solvable with the position you want to start the game with. " +
+                                            "Please choose another position, another number of bombs, another game mode" +
+                                            " or try it with another map.");
+                                    System.exit(0);
+                                }
+                                System.out.println();
+                                System.out.println();
+                                commandCount++;
+                            }
                         }
                         break;
                     default:

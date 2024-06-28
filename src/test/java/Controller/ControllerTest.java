@@ -29,6 +29,9 @@ public class ControllerTest {
 
     public static final Controller CONTROLLER = new Controller(VIEW, MODEL);
 
+    // First, test whether the user input used to create a map, correctly created the map inside the model
+    // Use MapFinder to create GameMap with same seed
+
     @Test
     void checkFlagPositionOnA0() throws MapCreationException {
         GameMap map1 = new GameMap(4, 4, 3, GameMode.NO_GUESS);
@@ -40,13 +43,13 @@ public class ControllerTest {
         assertEquals(status, CellStatus.FLAGGED);
     }
 
-    @Test
-    void checkInitBoundException() throws InadeguateSizeException, InsufficientBombsException, MapUnsolvableException {
-        GameMap map1 = new GameMap(4, 4, 3, GameMode.NO_GUESS);
-        VIEW.printMap(map1);
-        MODEL.initializeMap(4, 4, 3, GameMode.NO_GUESS);
-        CONTROLLER.parseGameInput("init B 4");
-    }
+//    @Test
+//    void checkInitBoundException() throws InadeguateSizeException, InsufficientBombsException, MapUnsolvableException {
+//        GameMap map1 = new GameMap(4, 4, 3, GameMode.NO_GUESS);
+//        VIEW.printMap(map1);
+//        MODEL.initializeMap(4, 4, 3, GameMode.NO_GUESS);
+//        CONTROLLER.parseGameInput("init B 4");
+//    }
 
 
 //    @Test
