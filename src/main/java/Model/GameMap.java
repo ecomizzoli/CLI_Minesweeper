@@ -200,6 +200,11 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
             .filter(x -> yes == (x.getValue() == -1))
             .collect(Collectors.toCollection(LinkedList::new)); // collected this way, the list is modifiable
     }
+    public List<Cell> getCellsFilteringFlags() {
+        return this.grid.getFlatListOfCells().stream()
+                .filter(x -> (x.getStatus() == CellStatus.FLAGGED))
+                .collect(Collectors.toCollection(LinkedList::new)); // collected this way, the list is modifiable
+    }
 
     /**
      * @return number of bombs present in the map
@@ -294,25 +299,36 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
         flood(clickX - 1, clickY + 1);
     }
 
+    public boolean setBomb(int clickX, int clickY) {
+        Cell cell = this.grid.get(clickX, clickY);
+        if (cell == null)
+            return true;
+
+        if (cell.getStatus() == CellStatus.HIDDEN) {
+            cell.setStatus(CellStatus.MINED);
+        }
+        return false;
+    }
+
     public boolean setFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)
-            return false;
+            return true;
 
         if (cell.getStatus() == CellStatus.HIDDEN) {
             cell.setStatus(CellStatus.FLAGGED);
         }
-        return true;
+        return false;
     }
     public boolean unsetFlag(int clickX, int clickY) {
         Cell cell = this.grid.get(clickX, clickY);
         if (cell == null)
-            return false;
+            return true;
 
         if (cell.getStatus() == CellStatus.FLAGGED) {
             cell.setStatus(CellStatus.HIDDEN);
         }
-        return true;
+        return false;
     }
     public static int countFlags(List<Cell> cells) {
         return (int) cells.stream()

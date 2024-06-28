@@ -1,6 +1,9 @@
 package Interfaces;
 
+import Enums.GameMode;
+
 public interface ControllerInterface {
     
-    public void parseInput(String input);
+    public void parseGameInput(String input);
+    public GameMode parseGameModeInput(String input);
 }

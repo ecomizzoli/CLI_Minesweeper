@@ -10,6 +10,8 @@ public interface ViewInterface {
     public void unsolvableErrorAfterClick();
     public void insufficientBombsError();
     public void inadeguateSizeError();
+    public void indexOutOfBoundsError(String orientation);
+    public void cellSpecificationError(String operation);
     public void youWon();
     public void youDied();
 
@@ -17,4 +19,5 @@ public interface ViewInterface {
     public void isLoading();
     public void printError(String message);
     public void printMenu();
+    public void printTutorial();
 }
