@@ -1,20 +1,15 @@
 package Controller;
 
-import Enums.GameAction;
 import Enums.GameMode;
 import Exceptions.InadeguateSizeException;
 import Exceptions.InsufficientBombsException;
 import Exceptions.MapUnsolvableException;
 import Model.Model;
-import Model.Planning.MapFinder;
 import View.View;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import Exceptions.MapCreationException;
 import Model.GameMap;
-import Model.Grid;
 import Enums.CellStatus;
 import Model.Custom_DS.Cell;
 
