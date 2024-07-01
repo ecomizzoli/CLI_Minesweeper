@@ -54,7 +54,7 @@ public class CharedInt implements CharedIntInterface {
             index++;
         }
 
-        System.out.println(value);
+        // System.out.println(value);
 
         return value;
     }

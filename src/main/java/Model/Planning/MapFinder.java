@@ -57,8 +57,7 @@ public class MapFinder {
 
         // BASE CASE - FOUND -> RETURN SOLUTION
         if (curMap.countBombs() == this.targetBombs) {
-            System.out.println("DEBUG - Size of seen records: " + seenRecords.size()
-            );
+            // System.out.println("DEBUG - Size of seen records: " + seenRecords.size());
             return curMap.getGrid();
         }
 

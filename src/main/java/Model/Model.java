@@ -68,7 +68,6 @@ public class Model implements ModelInterface {
         }
 
         this.gameMap.fillValues();
-        Main.VIEW.printMap(this.gameMap);
     }
 
     /**

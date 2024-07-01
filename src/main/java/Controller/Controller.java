@@ -4,13 +4,11 @@ import Enums.CellStatus;
 import Enums.GameAction;
 import Enums.GameMode;
 import Interfaces.ControllerInterface;
+import Model.Custom_DS.Cell;
 import Model.Custom_DS.CharedInt;
+import Model.GameMap;
 import Model.Model;
 import View.View;
-import Model.GameMap;
-import Model.Custom_DS.Cell;
-
-import java.util.Arrays;
 
 public class Controller implements ControllerInterface {
 
@@ -50,6 +48,7 @@ public class Controller implements ControllerInterface {
 
                 switch (inputArray[0]) {
                     case "help":
+                        System.out.println();
                         System.out.println("Here is a list of the available commands: ");
                         System.out.println("\"init\" - to make your first guess, specifying a sequence of capital letters for the row" +
                                 "and a number for the column you would like to make your first guess on, separated by a whitespace respectively\n" +
@@ -79,23 +78,23 @@ public class Controller implements ControllerInterface {
                         break;
                     default:
                         System.out.println("You entered an invalid command. Please reenter.");
+                        System.out.println();
                         unknownCommand = true;
                 }
             } catch (ArrayIndexOutOfBoundsException e) {
                 // Specified column is null or not a sequence of letters from A through Z
                 System.out.println(e.getMessage() + ". Please reenter.");
+                System.out.println();
                 columnNotCharedInt = true;
             } catch (NumberFormatException e) {
                 // Specified row is null or not an integer
                 System.out.println("Value of row cannot be null or not be an integer. Please reenter.");
+                System.out.println();
                 rowNotInteger = true;
             }
 
             System.out.println("Please enter a command (press 'help' for assistance): ");
         }
-
-        // TODO Auto-generated method stub
-        //throw new UnsupportedOperationException("Unimplemented method 'parseInput'");
     }
 
     @Override
@@ -152,20 +151,24 @@ public class Controller implements ControllerInterface {
         String[] inputArray = input.split(" ");
         if (commandCount > 0) {
             System.out.println("You already made your first guess!");
+            System.out.println();
             initAlreadyExecuted = true;
             return 0;
         }
         if (inputArray.length != 3) {
             VIEW.cellSpecificationError("make your first guess");
+            System.out.println();
             noCellOrTooManyCellsSpecified = true;
         } else {
             CharedInt inputColumn = new CharedInt(inputArray[1]);
             if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
                 VIEW.indexOutOfBoundsError("column");
+                System.out.println();
                 columnIndexOutOfBounds = true;
             } else if (Integer.parseInt(inputArray[2]) < 0 ||
                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
                 VIEW.indexOutOfBoundsError("row");
+                System.out.println();
                 rowIndexOutOfBounds = true;
             } else {
                 MODEL.firstTouch(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
@@ -193,20 +196,24 @@ public class Controller implements ControllerInterface {
         String[] inputArray = input.split(" ");
         if (commandCount <= 0) {
             System.out.println("You need to make your first guess before performing any other operation!");
+            System.out.println();
             initNotFirst = true;
             return;
         }
         if (inputArray.length != 3) {
             VIEW.cellSpecificationError("uncover");
+            System.out.println();
             noCellOrTooManyCellsSpecified = true;
         } else {
             CharedInt inputColumn = new CharedInt(inputArray[1]);
             if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
                 VIEW.indexOutOfBoundsError("column");
+                System.out.println();
                 columnIndexOutOfBounds = true;
             } else if (Integer.parseInt(inputArray[2]) < 0 ||
                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
                 VIEW.indexOutOfBoundsError("row");
+                System.out.println();
                 rowIndexOutOfBounds = true;
             } else {
                 GameMap mapBeforeUncovering = MODEL.getGameMap();
@@ -242,6 +249,7 @@ public class Controller implements ControllerInterface {
         String[] inputArray = input.split(" ");
         if (commandCount <= 0) {
             System.out.println("You need to make your first guess before performing any other operation!");
+            System.out.println();
             initNotFirst = true;
             return;
         }
@@ -256,10 +264,12 @@ public class Controller implements ControllerInterface {
             CharedInt inputColumn = new CharedInt(inputArray[1]);
             if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
                 VIEW.indexOutOfBoundsError("column");
+                System.out.println();
                 columnIndexOutOfBounds = true;
             } else if (Integer.parseInt(inputArray[2]) < 0 ||
                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
                 VIEW.indexOutOfBoundsError("row");
+                System.out.println();
                 rowIndexOutOfBounds = true;
             } else {
                 GameMap currentMap = MODEL.getGameMap();
@@ -283,20 +293,24 @@ public class Controller implements ControllerInterface {
         String[] inputArray = input.split(" ");
         if (commandCount <= 0) {
             System.out.println("You need to make your first guess before performing any other operation!");
+            System.out.println();
             initNotFirst = true;
             return;
         }
         if (inputArray.length != 3) {
             VIEW.cellSpecificationError("unflag");
+            System.out.println();
             noCellOrTooManyCellsSpecified = true;
         } else {
             CharedInt inputColumn = new CharedInt(inputArray[1]);
             if (inputColumn.getInteger() < 0 || inputColumn.getInteger() > MODEL.getGameMap().getGrid().getCells().length - 1) {
                 VIEW.indexOutOfBoundsError("column");
+                System.out.println();
                 columnIndexOutOfBounds = true;
             } else if (Integer.parseInt(inputArray[2]) < 0 ||
                     Integer.parseInt(inputArray[2]) >= MODEL.getGameMap().getGrid().getCells()[0].length) {
                 VIEW.indexOutOfBoundsError("row");
+                System.out.println();
                 rowIndexOutOfBounds = true;
             } else {
                 GameMap currentMap = MODEL.getGameMap();
