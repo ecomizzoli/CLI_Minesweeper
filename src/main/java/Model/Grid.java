@@ -149,7 +149,6 @@ public class Grid implements CopyableInterface<Grid> {
         return buf.toString();
     }
 
-    // TODO DEBUG
     private static String beautify(Cell cell) {
         if (cell.getStatus() == CellStatus.FLAGGED) return "F";
         // if (cell.getStatus() == CellStatus.HIDDEN) return "·";
