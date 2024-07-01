@@ -24,76 +24,22 @@ public class ControllerTest {
 
     @BeforeEach
     void prepare() throws InadeguateSizeException, InsufficientBombsException, MapUnsolvableException {
-//        MODEL.initializeMap(4, 4, 3, GameMode.NO_GUESS);
-//        MODEL.firstTouch(3, 3);
-//        MODEL.subsequentTouch(3, 3, GameAction.CLICK);
-        // m1 = new GameMap(7, 5, 8, GameMode.NO_GUESS);
 
         Cell[][] cells = new Cell[][] {
-                new Cell[] {new Cell(0, 0, 2), new Cell(0, 1, -1), new Cell(0, 2, 3), new Cell(0, 3, 2), new Cell(0, 4, 1)},
-                new Cell[] {new Cell(1, 0, -1), new Cell(1, 1, 4), new Cell(1, 2, -1), new Cell(1, 3, -1), new Cell(1, 4, 1)},
-                new Cell[] {new Cell(2, 0, -1), new Cell(2, 1, 4), new Cell(2, 2, 2), new Cell(2, 3, 2), new Cell(2, 4, 1)},
-                new Cell[] {new Cell(3, 0, -1), new Cell(3, 1, 3), new Cell(3, 2, 0), new Cell(3, 3, 0), new Cell(3, 4, 0)},
-                new Cell[] {new Cell(4, 0, -1), new Cell(4, 1, 2), new Cell(4, 2, 0), new Cell(4, 3, 1), new Cell(4, 4, 1)},
-                new Cell[] {new Cell(5, 0, 1), new Cell(5, 1, 0), new Cell(5, 2, 0), new Cell(5, 3, 2), new Cell(5, 4, -1)},
-                new Cell[] {new Cell(6, 0, 0), new Cell(6, 1, 0), new Cell(6, 2, 0), new Cell(6, 3, 2), new Cell(6, 4, -1)},
+                new Cell[] {new Cell(0, 0, 0), new Cell(0, 1, -1), new Cell(0, 2, 0), new Cell(0, 3, 0), new Cell(0, 4, 0)},
+                new Cell[] {new Cell(1, 0, -1), new Cell(1, 1, 0), new Cell(1, 2, -1), new Cell(1, 3, -1), new Cell(1, 4, 0)},
+                new Cell[] {new Cell(2, 0, -1), new Cell(2, 1, 0), new Cell(2, 2, 0), new Cell(2, 3, 0), new Cell(2, 4, 0)},
+                new Cell[] {new Cell(3, 0, -1), new Cell(3, 1, 0), new Cell(3, 2, 0), new Cell(3, 3, 0), new Cell(3, 4, 0)},
+                new Cell[] {new Cell(4, 0, -1), new Cell(4, 1, 0), new Cell(4, 2, 0), new Cell(4, 3, 0), new Cell(4, 4, 0)},
+                new Cell[] {new Cell(5, 0, 0), new Cell(5, 1, 0), new Cell(5, 2, 0), new Cell(5, 3, 0), new Cell(5, 4, -1)},
+                new Cell[] {new Cell(6, 0, 0), new Cell(6, 1, 0), new Cell(6, 2, 0), new Cell(6, 3, 0), new Cell(6, 4, -1)},
         };
 
-        // MapFinder finder = new MapFinder(m1, 3, 3, 10);
-
-        
         m1 = new GameMap(7, 5, 9, GameMode.NO_GUESS);
         m1.getGrid().setCells(cells);
         m1.fillValues();
         MODEL.setGameMap(m1);
         VIEW.printMap(MODEL.getGameMap());
-
-
-        // m1.placeRandomly(GameMode.RANDOM_SAFE, 0, 0);
-       // m1.fillValues();
-    }
-
-//    @Test
-//    void checkFillValues() throws MapCreationException {
-//
-//        /*
-//         * Due to the way the creation is done, assume that the x and y axis are inverted: to make it easier to read in the code.
-//         *
-//         * ····     1221
-//         * ·BB· --> 2BB1
-//         * ·B··     2B31
-//         * ···x     111x
-//         */
-//
-//        Cell[][] cellsBefore = new Cell[][] {
-//                new Cell[] {new Cell(0, 0, 0), new Cell(0, 1, 0), new Cell(0, 2, 0), new Cell(0, 3, 0)},
-//                new Cell[] {new Cell(1, 0, 0), new Cell(1, 1, -1), new Cell(1, 2, -1), new Cell(1, 3, 0)},
-//                new Cell[] {new Cell(2, 0, 0), new Cell(2, 1, -1), new Cell(2, 2, 0), new Cell(2, 3, 0)},
-//                new Cell[] {new Cell(3, 0, 0), new Cell(3, 1, 0), new Cell(3, 2, 0), new Cell(3, 3, 0)},
-//        };
-//        Cell[][] cellsAfter = new Cell[][] {
-//                new Cell[] {new Cell(0, 0, 1), new Cell(0, 1, 2), new Cell(0, 2, 2), new Cell(0, 3, 1)},
-//                new Cell[] {new Cell(1, 0, 2), new Cell(1, 1, -1), new Cell(1, 2, -1), new Cell(1, 3, 1)},
-//                new Cell[] {new Cell(2, 0, 2), new Cell(2, 1, -1), new Cell(2, 2, 3), new Cell(2, 3, 1)},
-//                new Cell[] {new Cell(3, 0, 1), new Cell(3, 1, 1), new Cell(3, 2, 1), new Cell(3, 3, 0)},
-//        };
-//
-//        GameMap mapBefore = new GameMap(4, 4, 3, GameMode.RANDOM_SAFE);
-//        mapBefore.getGrid().setCells(cellsBefore);
-//        mapBefore.fillValues();
-//
-//        GameMap mapAfter = new GameMap(4, 4, 3, GameMode.RANDOM_SAFE);
-//        mapAfter.getGrid().setCells(cellsAfter);
-//
-//        assertEquals(mapBefore.getGrid(), mapAfter.getGrid());
-//    }
-
-    // First, test whether the user input used to create a map, correctly created the map inside the model
-    // Use MapFinder to create GameMap with same seed
-
-    @Test
-    void checkCorrectGameMapCreation() {
-        // Check GameMap creation in Main
     }
 
     @Test
@@ -109,14 +55,46 @@ public class ControllerTest {
             }
         }
 
-        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
+        CONTROLLER.uncoverCell(MODEL, "set D 3", 1);
 
-        for (int x = 2; x <= 4; x++) {
-            for (int y = 2; y < 4; y++) {
+        for (int x = 2; x <= 6; x++) {
+            for (int y = 1; y <= 3; y++) {
                 cell = MODEL.getGameMap().getGrid().get(x, y);
                 status = cell.getStatus();
                 assertEquals(status, CellStatus.VISIBLE);
             }
+        }
+
+        for (int x = 5; x <= 6; x++) {
+            cell = MODEL.getGameMap().getGrid().get(x, 0);
+            status = cell.getStatus();
+            assertEquals(status, CellStatus.VISIBLE);
+        }
+
+        for (int x = 2; x <= 4; x++) {
+            cell = MODEL.getGameMap().getGrid().get(x, 4);
+            status = cell.getStatus();
+            assertEquals(status, CellStatus.VISIBLE);
+        }
+
+        for (int x = 0; x <= 1; x++) {
+            for (int y = 0; y <= 4; y++) {
+                cell = MODEL.getGameMap().getGrid().get(x, y);
+                status = cell.getStatus();
+                assertEquals(status, CellStatus.HIDDEN);
+            }
+        }
+
+        for (int x = 2; x <= 4; x++) {
+            cell = MODEL.getGameMap().getGrid().get(x, 0);
+            status = cell.getStatus();
+            assertEquals(status, CellStatus.HIDDEN);
+        }
+
+        for (int x = 5; x < 6; x++) {
+            cell = MODEL.getGameMap().getGrid().get(x, 4);
+            status = cell.getStatus();
+            assertEquals(status, CellStatus.HIDDEN);
         }
     }
 
@@ -150,47 +128,36 @@ public class ControllerTest {
 
     @Test
     void checkFlagOnVisibleCellError() {
-        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
-        CONTROLLER.setFlag(MODEL, "flag D 3", 1);
+        CONTROLLER.uncoverCell(MODEL, "set D 3", 1);
+        CONTROLLER.setFlag(MODEL, "flag D 3", 2);
         assertTrue(CONTROLLER.getFlagOnVisibleCell());
     }
 
     @Test
     void checkUnflagOnVisibleCellError() {
-        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
-        CONTROLLER.removeFlag(MODEL, "unflag D 3", 1);
+        CONTROLLER.uncoverCell(MODEL, "set D 3", 1);
+        CONTROLLER.removeFlag(MODEL, "unflag D 3", 2);
         assertTrue(CONTROLLER.getUnflagNotOnFlaggedCell());
     }
 
     @Test
     void checkUnflagOnHiddenCell() {
-        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
-        CONTROLLER.removeFlag(MODEL, "unflag A 1", 1);
+        CONTROLLER.uncoverCell(MODEL, "set D 3", 1);
+        CONTROLLER.removeFlag(MODEL, "unflag A 1", 2);
         assertTrue(CONTROLLER.getUnflagNotOnFlaggedCell());
     }
 
     @Test
     void checkUnflagOnFlaggedCell() {
-        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
-        CONTROLLER.setFlag(MODEL, "flag C 1",1);
-        Cell C1 = MODEL.getGameMap().getGrid().get(2,1);
-        CellStatus status = C1.getStatus();
+        CONTROLLER.uncoverCell(MODEL, "set D 3", 1);
+        CONTROLLER.setFlag(MODEL, "flag C 0",2);
+        Cell C0 = MODEL.getGameMap().getGrid().get(2,0);
+        CellStatus status = C0.getStatus();
         assertEquals(status, CellStatus.FLAGGED);
-        CONTROLLER.removeFlag(MODEL, "unflag C 1", 2);
-        status = C1.getStatus();
+        CONTROLLER.removeFlag(MODEL, "unflag C 0", 3);
+        status = C0.getStatus();
         assertNotEquals(status, CellStatus.FLAGGED);
     }
-
-    // THIS TEST DOES NOT TERMINATE (BECAUSE THE PROGRAM STOPS HERE)
-//    @Test
-//    void checkMinedCellUncovering() {
-//        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
-//        CONTROLLER.uncoverCell(MODEL, "set B 1", 1);
-//        Cell B1 = MODEL.getGameMap().getGrid().get(1,1);
-//        CellStatus status = B1.getStatus();
-//        assertEquals(status, CellStatus.MINED);
-//        assertTrue(CONTROLLER.getGameLost());
-//    }
 
     @Test
     void checkUncoverBeforeInit() {
@@ -210,21 +177,23 @@ public class ControllerTest {
         assertTrue(CONTROLLER.getInitNotFirst());
     }
 
-//    @Test
-//    void checkFlaggedMoreCellsThanBombs() {
-//        CONTROLLER.initializeMap(MODEL, "init D 3", 0);
-//        CONTROLLER.setFlag(MODEL, "flag A 0", 1);
-//        CONTROLLER.setFlag(MODEL, "flag A 1", 2);
-//        CONTROLLER.setFlag(MODEL, "flag A 2", 3);
-//        CONTROLLER.setFlag(MODEL, "flag A 3", 4);
-//        CONTROLLER.setFlag(MODEL, "flag A 4", 5);
-//        CONTROLLER.setFlag(MODEL, "flag B 0", 6);
-//        CONTROLLER.setFlag(MODEL, "flag B 1", 7);
-//        CONTROLLER.setFlag(MODEL, "flag B 2", 8);
-//        assertFalse(CONTROLLER.getFlaggedMoreCellsThanBombs());
-//        CONTROLLER.setFlag(MODEL, "flag B 3", 9);
-//        assertTrue(CONTROLLER.getFlaggedMoreCellsThanBombs());
-//    }
+    @Test
+    void checkFlaggedMoreCellsThanBombs() {
+        System.out.println(MODEL.getGameMap().countBombs());
+        CONTROLLER.uncoverCell(MODEL, "set D 3", 1);
+        CONTROLLER.setFlag(MODEL, "flag A 0", 2);
+        CONTROLLER.setFlag(MODEL, "flag A 1", 3);
+        CONTROLLER.setFlag(MODEL, "flag A 2", 4);
+        CONTROLLER.setFlag(MODEL, "flag A 3", 5);
+        CONTROLLER.setFlag(MODEL, "flag A 4", 6);
+        CONTROLLER.setFlag(MODEL, "flag B 0", 7);
+        CONTROLLER.setFlag(MODEL, "flag B 1", 8);
+        CONTROLLER.setFlag(MODEL, "flag B 2", 9);
+        CONTROLLER.setFlag(MODEL, "flag B 3", 10);
+        assertFalse(CONTROLLER.getFlaggedMoreCellsThanBombs());
+        CONTROLLER.setFlag(MODEL, "flag B 4", 11);
+        assertTrue(CONTROLLER.getFlaggedMoreCellsThanBombs());
+    }
 
     @Test
     void checkInitAlreadyExecuted() {
@@ -305,15 +274,5 @@ public class ControllerTest {
         CONTROLLER.initializeMap(MODEL, "init D 3 2", 0);
         assertTrue(CONTROLLER.getNoCellOrTooManyCellsSpecified());
     }
-
-//    @Test
-//    void checkMapNotSolvable() {
-//
-//    }
-
-//    @Test
-//    void checkGameWon() {
-//
-//    }
 }
 

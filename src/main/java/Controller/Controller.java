@@ -28,9 +28,6 @@ public class Controller implements ControllerInterface {
     public static boolean initAlreadyExecuted = false;
     public static boolean gameModeNotValid = false;
     public static boolean unknownCommand = false;
-    public static boolean gameWon = false;
-    public static boolean gameLost = false;
-    public static boolean mapNotSolvable = false;
     public static boolean noCellOrTooManyCellsSpecified = false;
 
     public Controller(View view, Model model) {
@@ -179,7 +176,6 @@ public class Controller implements ControllerInterface {
                     System.out.println("The map is not solvable with the position you want to start the game with. " +
                             "Please choose another position, another number of bombs, another game mode" +
                             " or try it with another map.");
-                    mapNotSolvable = true;
                     System.exit(0);
                 }
                 System.out.println();
@@ -223,7 +219,6 @@ public class Controller implements ControllerInterface {
                 System.out.println();
                 System.out.println();
                 if (curCell.getValue() == -1) {
-                    gameLost = true;
                     mapAfterUncovering.setBomb(inputColumn.getInteger(), Integer.parseInt(inputArray[2]));
                     VIEW.printMap(mapAfterUncovering);
                     System.out.println();
@@ -237,7 +232,6 @@ public class Controller implements ControllerInterface {
                     }
                     VIEW.printMap(mapAfterUncovering);
                     VIEW.youWon();
-                    gameWon = true;
                     System.exit(0);
                 }
             }
@@ -371,18 +365,6 @@ public class Controller implements ControllerInterface {
 
     public boolean getUnknownCommand() {
         return unknownCommand;
-    }
-
-    public boolean getGameWon() {
-        return gameWon;
-    }
-
-    public boolean getGameLost() {
-        return gameLost;
-    }
-
-    public boolean getMapNotSolvable() {
-        return mapNotSolvable;
     }
 
     public boolean getNoCellOrTooManyCellsSpecified() {
