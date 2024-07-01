@@ -118,8 +118,6 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
         if (tooDenseAfterClick(clickX, clickY))
             throw new MapUnsolvableException();
 
-        // TODO Implement non-random filling in case of dense map?
-
         Cell[][] cells = this.grid.getCells();
         int hLength = cells.length;
         int vLength = cells[0].length;
@@ -169,7 +167,6 @@ public class GameMap implements CopyableInterface<GameMap>, Comparable<GameMap> 
      * Changes the values of cells in accordance to the present bombs
      */
     public void fillValues() {
-        // TODO Suboptimal
         Cell[][] cells = this.grid.getCells();
 
         for (int i = 0; i < cells.length; i++) {
