@@ -166,7 +166,6 @@ public class View implements ViewInterface {
 
     @Override
     public void printTutorial() {
-        // TODO: Refine tutorial
         System.out.print("""
                 Minesweeper is a game where mines are hidden in a grid of squares.\s
                 Safe squares have numbers telling you how many mines touch the square.\s
@@ -174,8 +173,8 @@ public class View implements ViewInterface {
                 If you click on a mine you lose the game!""");
 
         System.out.print("""
-                 Windows Minesweeper always makes the first click safe.\s
-                You open squares with the 'uncover' command and put flags on mines with the 'flag' command.\s
+                CLI Minesweeper always makes the first click safe.\s
+                You open squares with the 'set' command and put flags on mines with the 'flag' command.\s
                 Typing the 'unflag' command removes your flag from that square.\s
                 When you open a square that does not touch any mines, it will be empty and the adjacent squares\s
                 will automatically open in all directions until reaching squares that contain numbers. \s
